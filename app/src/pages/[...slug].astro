@@ -20,6 +20,18 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const service = SERVICE_PAGES[page.slug];
 
+/**
+ * Each captured page shipped its own Cornerstone inline CSS; without it the
+ * page-builder sections (e.g. city-page heroes) fall back to body text styles.
+ * tools/extract-page-css.py regenerates these from capture/raw/.
+ */
+const pageStyles = import.meta.glob('../styles/pages/*.css', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const pageCss = pageStyles[`../styles/pages/${page.slug}.css`];
+
 const AUTHOR = 'Jacob Hilo';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -76,7 +88,7 @@ if (page.template === 'blog-archive') {
 }
 ---
 
-<BaseLayout page={page}>
+<BaseLayout page={page} pageCss={pageCss}>
   {service && <ServicePage service={service} />}
 
   {page.slug === 'upland-auto-body-car-repair-shop-services' && <ServicesHub />}
