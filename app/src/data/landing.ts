@@ -39,7 +39,7 @@ export const LANDING_PAGE: PageData = {
 };
 
 /** Hero photo — preloaded so it paints before the CSS is parsed. */
-export const HERO_IMAGE = `${ASSET_BASE}/wp-content/uploads/2025/10/c5f52145-0aa6-48a9-88eb-cd6b26d94b03.jpg`;
+export const HERO_IMAGE = `${ASSET_BASE}/wp-content/uploads/2025/10/c5f52145-0aa6-48a9-88eb-cd6b26d94b03.webp`;
 
 /** The long "Serving Upland, Montclair, …" paragraph — dropped on the landing page. */
 const CITY_PARAGRAPH = /<p>Serving (?:<a [^>]*>)?Upland[\s\S]*?<\/p>/;

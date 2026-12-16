@@ -98,9 +98,10 @@ const schema = {
       <img
         src={service.image}
         alt={service.imageAlt}
-        width="900"
-        height="600"
+        width={service.imageWidth}
+        height={service.imageHeight}
         loading="eager"
+        fetchpriority="high"
         class="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg"
       />
     </div>

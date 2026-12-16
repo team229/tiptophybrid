@@ -8,6 +8,8 @@ export interface ServicePageData {
   metaDescription: string;
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   answer: string;
   intro: string[];
   symptomsTitle: string;
@@ -36,8 +38,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     metaTitle: 'Toyota Prius Hybrid Battery Replacement in Upland, CA',
     metaDescription:
       'Prius hybrid battery testing, module repair, reconditioning and replacement in Upland. Typical 2026 costs, warning signs and 1–2 day turnaround. Call 909-238-7028.',
-    image: '/wp-content/uploads/2025/05/prius-hood-up-1.jpeg',
+    image: '/wp-content/uploads/2025/05/prius-hood-up-1.webp',
     imageAlt: 'Toyota Prius with the hood open at Tip Top Hybrid in Upland, California',
+    imageWidth: 845,
+    imageHeight: 612,
     answer:
       'A Prius hybrid battery replacement typically costs $1,500–$2,600 for a reconditioned pack or $3,500–$5,000 for a new OEM pack at a dealer. Most cars do not need a full pack. We test block voltages and cooling first, then quote repair, reconditioning or replacement. Turnaround is usually one to two days.',
     intro: [
@@ -128,8 +132,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     metaTitle: 'Hybrid High-Voltage System Repair in Upland, CA',
     metaDescription:
       'High-voltage hybrid diagnostics, isolation testing, cable and inverter repair in Upland. Safe, shop-only service for Toyota, Lexus, Honda and Ford hybrids.',
-    image: '/wp-content/uploads/2025/05/hybrid-battery.jpg',
+    image: '/wp-content/uploads/2025/05/hybrid-battery.webp',
     imageAlt: 'High-voltage hybrid battery pack being serviced at Tip Top Hybrid',
+    imageWidth: 1200,
+    imageHeight: 675,
     answer:
       'High-voltage repairs cover the traction battery, orange cables, inverter, service plug and isolation faults. They are shop-only work: the pack stays live with the car off. We test for isolation, inspect connectors and repair or replace the failed component instead of guessing at the whole system.',
     intro: [
@@ -216,8 +222,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     metaTitle: 'Hybrid Brake Actuator & Inverter Repair in Upland, CA',
     metaDescription:
       'Prius and hybrid brake actuator replacement, ABS codes and inverter repair in Upland. C1256, C1310, C1391 and P0A93 diagnosed properly. Call 909-238-7028.',
-    image: '/wp-content/uploads/2025/05/brake-repair.jpg',
+    image: '/wp-content/uploads/2025/05/brake-repair.webp',
     imageAlt: 'Hybrid brake and inverter repair at Tip Top Hybrid in Upland',
+    imageWidth: 1200,
+    imageHeight: 675,
     answer:
       'Brake actuator faults show up as ABS, BRAKE and VSC lights together, a buzzing pump or a soft pedal. Inverter faults usually bring a red triangle, P0A93 or a power loss. Both need testing first: the actuator is expensive, and an inverter code can come from its cooling pump rather than the inverter itself.',
     intro: [
@@ -304,8 +312,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     metaTitle: 'Inverter Water Pump Replacement in Upland, CA',
     metaDescription:
       'Prius and hybrid inverter water pump replacement in Upland. Stop P0A93 overheating before it damages the inverter. Same-day service available. Call 909-238-7028.',
-    image: '/wp-content/uploads/2025/05/water-pump-engine-repair.jpg',
+    image: '/wp-content/uploads/2025/05/water-pump-engine-repair.webp',
     imageAlt: 'Inverter water pump service on a hybrid at Tip Top Hybrid',
+    imageWidth: 1200,
+    imageHeight: 675,
     answer:
       'The inverter water pump circulates coolant through the inverter. When it slows or stops, the inverter overheats, the car may limit power and P0A93 can set. Replacing the pump early typically costs $350–$700. Waiting can turn it into an inverter replacement at $800–$2,200 or more.',
     intro: [
@@ -377,8 +387,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     metaTitle: 'Hybrid Transaxle & Drivetrain Repair in Upland, CA',
     metaDescription:
       'Hybrid transaxle repair, fluid service and drivetrain diagnostics in Upland. Whine, shudder, leak or no-move faults on Prius, Camry and Lexus hybrids.',
-    image: '/wp-content/uploads/2025/05/drivetrain-repair.jpg',
+    image: '/wp-content/uploads/2025/05/drivetrain-repair.webp',
     imageAlt: 'Hybrid transaxle and drivetrain service at Tip Top Hybrid',
+    imageWidth: 1200,
+    imageHeight: 675,
     answer:
       'A hybrid transaxle combines the electric motors, a planetary gear set and the final drive in one housing. Whining, shuddering, leaking or a car that will not move can come from the transaxle, its bearings or the control system. Fluid condition and a road test tell us whether it needs service, a rebuild or replacement.',
     intro: [
@@ -451,8 +463,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     metaTitle: 'Hybrid Engine & Transmission Replacement in Upland, CA',
     metaDescription:
       'Prius head gasket, hybrid engine replacement and transmission repair in Upland. We diagnose coolant loss, knocking and no-start faults before quoting.',
-    image: '/wp-content/uploads/2025/05/drivetrain-repair.jpg',
+    image: '/wp-content/uploads/2025/05/drivetrain-repair.webp',
     imageAlt: 'Hybrid engine and transmission replacement at Tip Top Hybrid',
+    imageWidth: 1200,
+    imageHeight: 675,
     answer:
       'Hybrid engine replacement is usually a head-gasket or cooling-failure story on a high-mileage Prius, not a sudden catastrophic failure. A used engine installed typically runs $2,000–$4,000; a rebuilt or new unit costs more. We pressure-test, scan and inspect before recommending an engine, because a coolant leak can look like a head gasket.',
     intro: [

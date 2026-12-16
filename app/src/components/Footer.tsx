@@ -51,7 +51,7 @@ export default function Footer() {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <img src={SITE.logo} alt="Tip Top Hybrid Logo" className="w-48 h-auto mb-4" />
+            <img src={SITE.logo} alt="Tip Top Hybrid Logo" width={839} height={168} loading="lazy" className="w-48 h-auto mb-4" />
             <p className="text-sm text-white">
               We specialize in expert hybrid vehicle repair and maintenance, providing reliable service for
               your specialized drivetrain and systems.

@@ -330,6 +330,18 @@ for (const f of files) {
 
 pages.sort((a, b) => (a.url < b.url ? -1 : 1));
 fs.writeFileSync(path.join(OUT, 'pages.json'), JSON.stringify(pages, null, 2));
+
+// Image post-pass: rewrite converted uploads to .webp (using the committed map
+// in tools/image-manifest.json) and normalize <img> dimensions, alt text,
+// lazy-loading and fetchpriority in every captured fragment.
+try {
+  const { execFileSync } = require('child_process');
+  execFileSync(process.execPath, [path.join(__dirname, 'optimize-images.js'), '--rewrite'], { stdio: 'inherit' });
+  execFileSync(process.execPath, [path.join(__dirname, 'finalize-image-attrs.js')], { stdio: 'inherit' });
+} catch (e) {
+  console.warn('image post-processing failed:', e.message);
+}
+
 console.log('wrote', pages.length, 'pages');
 const byTpl = {};
 pages.forEach(p => byTpl[p.template] = (byTpl[p.template] || 0) + 1);

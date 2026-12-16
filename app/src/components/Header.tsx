@@ -112,7 +112,7 @@ export default function Header({ current = '' }: Props) {
           <nav className="flex items-center justify-between py-3">
             <div className="flex flex-col">
               <a href="/" className="flex-shrink-0">
-                <img src={SITE.logo} alt="Tip Top Hybrid Logo" className="w-auto header-logo-img" />
+                <img src={SITE.logo} alt="Tip Top Hybrid Logo" width={839} height={168} className="w-auto header-logo-img" />
               </a>
               <div className="hidden md:block text-sm font-semibold text-gray-200 mt-1">
                 <a href={`tel:${SITE.phoneRaw}`} className="flex items-center gap-2 hover:text-green-400">
@@ -202,7 +202,7 @@ export default function Header({ current = '' }: Props) {
         aria-hidden={!menuOpen}
       >
         <div className="flex justify-between items-center mb-8">
-          <img src={SITE.logo} alt="Logo" className="h-10 w-auto" />
+          <img src={SITE.logo} alt="Tip Top Hybrid Logo" width={839} height={168} className="h-10 w-auto" />
           <button id="close-mobile-menu-button" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
             <X className="lucide lucide-x w-8 h-8 text-white" />
           </button>

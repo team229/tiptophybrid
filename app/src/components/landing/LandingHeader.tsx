@@ -9,7 +9,7 @@ export default function LandingHeader() {
     <header id="main-header" className="w-full bg-black text-white shadow-lg">
       <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-1.5 px-3.5 sm:h-[84px] sm:gap-3 sm:px-6 lg:h-[92px] lg:px-8">
         <a href="/repair/" className="flex shrink-0 flex-col leading-none" aria-label="Tip Top Hybrid">
-          <img src={SITE.logo} alt="Tip Top Hybrid" className="h-8 w-auto sm:h-11 lg:h-14" />
+          <img src={SITE.logo} alt="Tip Top Hybrid" width={839} height={168} className="h-8 w-auto sm:h-11 lg:h-14" />
           <span className="mt-1 text-[7px] font-medium uppercase tracking-[0.2em] text-gray-300 sm:text-[9px]">
             Toyota Prius Specialist
           </span>
