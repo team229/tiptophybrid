@@ -175,6 +175,7 @@ export default function Header({ current = '' }: Props) {
               <div className="lg:hidden flex items-center gap-4">
                 <a
                   href={`tel:${SITE.phoneRaw}`}
+                  aria-label={`Call Tip Top Hybrid at ${SITE.phone}`}
                   className="flex items-center justify-center bg-green-500 text-white p-2 rounded-full shadow-lg"
                 >
                   <Phone className="lucide lucide-phone w-5 h-5" />

@@ -1,11 +1,70 @@
 ---
 import type { ServicePageData } from '../data/services';
 import { SITE } from '../data/site';
+import { bySlug } from '../data/pages';
 
 interface Props {
   service: ServicePageData;
 }
 const { service } = Astro.props;
+
+/** Real blog posts related to each service page (4-6 per service). */
+const RELATED_ARTICLES: Record<string, string[]> = {
+  'toyota-prius-battery-repair-replacement': [
+    'how-long-do-hybrid-batteries-last',
+    'toyota-prius-hybrid-battery-replacement-cost-2026',
+    'can-a-prius-hybrid-battery-be-repaired-instead-of-replaced',
+    'hybrid-battery-health-test',
+    'oem-vs-reconditioned-hybrid-batteries-which-one-should-you-choose',
+    'hybrid-battery-overheating',
+  ],
+  'inverter-water-pump-service': [
+    'signs-your-prius-inverter-water-pump-is-failing',
+    'how-to-diagnose-hybrid-inverter-problems-before-you-visit-a-mechanic',
+    'ultimate-guide-to-hybrid-inverter-repair-and-costs',
+    'prius-inverter-failure-symptoms-you-should-never-ignore',
+    'hybrid-battery-cooling-system-what-it-is-why-it-matters-for-mpg',
+    'what-does-a-hybrid-diagnostic-test-check',
+  ],
+  'inverter-brake-actuator-repair': [
+    'symptoms-of-a-failing-prius-brake-actuator-dont-ignore-these-signs',
+    'toyota-prius-brake-actuator-replacement-cost-complete-guide',
+    'brake-actuator-failure-in-hybrid-vehicles-symptoms-solutions',
+    'what-is-a-brake-actuator',
+    'how-to-know-if-you-need-new-brake-pads',
+  ],
+  'hybrid-transaxle-drivetrain-service': [
+    'what-does-a-hybrid-transaxle-do-when-it-fails',
+    'what-is-a-hybrid-transaxle-and-why-does-it-fail',
+    'what-is-transaxle-in-a-car',
+    '6-possible-reasons-your-car-is-shaking',
+    'most-common-suspension-issues',
+    'why-hybrid-vehicles-need-specialized-mechanics',
+  ],
+  'high-voltage-system-repair': [
+    'what-every-hybrid-owner-should-know-about-high-voltage-system-repair',
+    '15-warning-signs-your-hybrid-needs-immediate-service',
+    'toyota-prius-red-triangle-warning-light-causes-and-repair-options',
+    'what-happens-if-you-ignore-a-hybrid-battery-warning-light',
+    'prius-inverter-failure-symptoms-you-should-never-ignore',
+    'ultimate-guide-to-hybrid-inverter-repair-and-costs',
+  ],
+  'hybrid-engine-transmission-replacement': [
+    'how-does-a-car-engine-work',
+    'do-hybrid-cars-need-oil-change',
+    'common-toyota-camry-hybrid-problems-and-how-to-fix-them',
+    '12-common-car-noises-and-what-they-mean',
+    'why-your-toyota-prius-is-losing-fuel-economy',
+    'toyota-prius-not-starting-but-dashboard-lights-are-on-common-causes-and-what-to-do',
+  ],
+};
+const relatedArticles = (RELATED_ARTICLES[service.slug] ?? [])
+  .map((slug) => {
+    const post = bySlug.get(slug);
+    if (!post) return null;
+    return { href: `/${slug}/`, label: post.headings[0] ?? slug.replace(/-/g, ' ') };
+  })
+  .filter((x): x is { href: string; label: string } => x !== null);
 const tel = SITE.phone;
 const telHref = `tel:${SITE.phoneRaw}`;
 
@@ -260,6 +319,22 @@ const schema = {
       ))}
     </ul>
   </section>
+
+  <!-- Related Articles -->
+  {relatedArticles.length > 0 && (
+    <section class="mx-auto max-w-6xl px-5 pb-14">
+      <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Related Articles</h2>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {relatedArticles.map((a) => (
+          <li>
+            <a class="block rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-green-800 transition hover:border-green-500 hover:bg-green-50" href={a.href}>
+              {a.label} →
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <!-- CTA -->
   <section class="bg-green-700">
