@@ -45,7 +45,7 @@ export const HERO_IMAGE = `${ASSET_BASE}/wp-content/uploads/2025/10/c5f52145-0aa
 const CITY_PARAGRAPH = /<p>Serving (?:<a [^>]*>)?Upland[\s\S]*?<\/p>/;
 
 /** Service cards link out to the service pages; the landing page keeps visitors in place. */
-const READ_MORE_BUTTON = /<a class="x-btn x-btn-global"[^>]*>Read More<\/a>/g;
+const READ_MORE_BUTTON = /<a class="x-btn x-btn-global"[^>]*>[^<]*<\/a>/g;
 
 /**
  * Split a captured fragment into its top-level `<div>` elements. The home page
