@@ -129,6 +129,41 @@ function extractEntryContent(body) {
   return body.slice(start, j);
 }
 
+/** Homepage JSON-LD cleanup: keep only the Yoast @graph and AutoRepair blocks,
+ *  rename the WebSite to the current brand and use the site logo for AutoRepair. */
+const HOME_LOGO = 'https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png';
+function refineHomeJsonLd(rawBlocks, parsedBlocks) {
+  const kept = [];
+  for (let raw of rawBlocks) {
+    let obj;
+    try { obj = JSON.parse(raw); } catch (e) { kept.push(raw); continue; }
+    const type = obj['@type'];
+    if (type === 'Product' || type === 'LocalBusiness') continue;
+    if (Array.isArray(obj['@graph'])) {
+      const website = obj['@graph'].find((n) => n['@type'] === 'WebSite');
+      if (website && website.name === 'Tip Top Auto Electric') {
+        // Preserve the rest of the Yoast graph formatting verbatim.
+        raw = raw.replace('"name":"Tip Top Auto Electric"', '"name":"Tip Top Hybrid"');
+      }
+      kept.push(raw);
+    } else if (type === 'AutoRepair') {
+      raw = raw.replace(
+        /("image"\s*:\s*")https:\/\/streetviewpixels-pa\.googleapis\.com\/[^"]*(")/,
+        `$1${HOME_LOGO}$2`,
+      );
+      kept.push(raw);
+    } else {
+      kept.push(raw);
+    }
+  }
+  rawBlocks.length = 0;
+  rawBlocks.push(...kept);
+  parsedBlocks.length = 0;
+  for (const raw of kept) {
+    try { parsedBlocks.push(JSON.parse(raw)); } catch (e) { parsedBlocks.push(raw); }
+  }
+}
+
 const files = fs.readdirSync(RAW).filter(f => f.endsWith('.html'));
 const pages = [];
 
@@ -179,6 +214,8 @@ for (const f of files) {
       jsonld.push(raw);
     }
   }
+
+  if (slug === 'home') refineHomeJsonLd(jsonldRaw, jsonld);
 
   // ---- body classes -----------------------------------------------------
   // jina's DOM serialisation drops the outer <body> attributes, so the theme

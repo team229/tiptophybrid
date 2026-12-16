@@ -102,7 +102,7 @@
             "@type": "WebSite",
             "@id": "https://www.tiptophybrid.com/#website",
             "url": "https://www.tiptophybrid.com/",
-            "name": "Tip Top Auto Electric",
+            "name": "Tip Top Hybrid",
             "description": "",
             "potentialAction": [
               {
@@ -126,7 +126,7 @@
         "@context": "https://schema.org",
         "@type": "AutoRepair",
         "name": "Tip Top Hybrid",
-        "image": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?output=thumbnail&cb_client=lu.gallery.gps&panoid=e7xZaQtw_sSMDIOj3xxRuQ&w=243&h=174&thumb=2&yaw=181.48189&pitch=0",
+        "image": "https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png",
         "url": "https://www.tiptophybrid.com/",
         "logo": "https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png",
         "telephone": "909-238-7028",
@@ -182,103 +182,11 @@
           "ratingValue": "5",
           "reviewCount": "180"
         }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Tip Top Hybrid",
-        "description": "Toyota Prius Specialists Hybrid Car Repairs, Battery Replacements, & Maintenance Start Your Free Online Estimate Certified Hybrid/EV Technicians Same-Day Appointments Competitive Pricing Transparent Diagnostics Hybrid-Specific Experience Specialized Equipment Hybrid Transaxle & Drivetrain Service Engine & Transmission Replacement Inverter Water Pump Service Inverter & Brake Actuator Repair High-Voltage System Diagnostics & Repair Auto Repair and Service in Upland, CA",
-        "hasMap": "https://maps.google.com/?cid=2113706911381666793",
-        "email": "TTACSTIPTOP@yahoo.com",
-        "image": "https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png",
-        "@id": "https://www.tiptophybrid.com/#localbusiness",
-        "url": "https://www.tiptophybrid.com/",
-        "telephone": "+1-909-238-7028",
-        "priceRange": "$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "1894 W 9th St Ste B",
-          "addressLocality": "Upland",
-          "addressRegion": "CA",
-          "postalCode": "91786",
-          "addressCountry": "US"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "34.09524220",
-          "longitude": "-117.68725290"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5",
-          "reviewCount": "1"
-        },
-        "additionalType": [
-          "https://en.wikipedia.org/wiki/Hybrid_electric_vehicle",
-          "https://en.wikipedia.org/wiki/Lithium_hybrid_organic_battery"
-        ],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Monday",
-            "opens": "08:00",
-            "closes": "19:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Tuesday",
-            "opens": "09:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Wednesday",
-            "opens": "09:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Thursday",
-            "opens": "09:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Friday",
-            "opens": "09:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "10:00",
-            "closes": "15:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
-            "opens": "Closed",
-            "closes": "Closed"
-          }
-        ]
-      },
-      {
-        "@context": "http://schema.org/",
-        "@type": "Product",
-        "name": "Tip Top Hybrid",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5",
-          "bestRating": "5",
-          "reviewCount": "7"
-        }
       }
     ],
     "jsonldRaw": [
-      "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/\",\"url\":\"https:\\/\\/www.tiptophybrid.com\\/\",\"name\":\"Hybrid Battery Repair & Replacement Expert in Southern CA | Tip Top Hybrid\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#website\"},\"datePublished\":\"2015-04-08T23:39:04+00:00\",\"dateModified\":\"2026-10-09T10:27:56+00:00\",\"description\":\"Tip Top Hybrid is a trusted hybrid battery repair and replacement expert in Southern California. Get a fast, no-pressure estimate from hybrid experts today.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.tiptophybrid.com\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#website\",\"url\":\"https:\\/\\/www.tiptophybrid.com\\/\",\"name\":\"Tip Top Auto Electric\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.tiptophybrid.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}",
-      "{\r\n  \"@context\": \"https://schema.org\",\r\n  \"@type\": \"AutoRepair\",\r\n  \"name\": \"Tip Top Hybrid\",\r\n  \"image\": \"https://streetviewpixels-pa.googleapis.com/v1/thumbnail?output=thumbnail&cb_client=lu.gallery.gps&panoid=e7xZaQtw_sSMDIOj3xxRuQ&w=243&h=174&thumb=2&yaw=181.48189&pitch=0\",\r\n  \"url\": \"https://www.tiptophybrid.com/\",\r\n  \"logo\": \"https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png\",\r\n  \"telephone\": \"909-238-7028\",\r\n  \"address\": {\r\n    \"@type\": \"PostalAddress\",\r\n    \"streetAddress\": \"1894 W 9th St\",\r\n    \"addressLocality\": \"Upland\",\r\n    \"addressRegion\": \"CA\",\r\n    \"postalCode\": \"91786\",\r\n    \"addressCountry\": \"US\"\r\n  },\r\n  \"priceRange\": \"$\",\r\n  \"description\": \"Toyota Prius specialists providing hybrid car repairs, battery replacements, maintenance, and diagnostics. Serving Upland, Montclair, Claremont, Pomona, Ontario, Chino, Chino Hills, Rancho Cucamonga, Diamond Bar, Walnut, Covina, West Covina, San Dimas, La Verne, Glendora, El Monte, Etiwanda, Eastvale, Jurupa Valley, Fontana, Colton, Rialto, Sierra Lakes, San Bernardino, Norco, Corona, Riverside, Baldwin Park, Azusa, Rowland Heights, Loma Linda, Redlands, Whittier, Brea, and La Habra.\",\r\n  \"areaServed\": [\r\n    \"Upland\",\r\n    \"Montclair\",\r\n    \"Claremont\",\r\n    \"Pomona\",\r\n    \"Ontario\",\r\n    \"Chino\",\r\n    \"Chino Hills\",\r\n    \"Diamond Bar\",\r\n    \"Walnut\",\r\n    \"Covina\",\r\n    \"West Covina\",\r\n    \"San Dimas\",\r\n    \"La Verne\",\r\n    \"Glendora\",\r\n    \"El Monte\",\r\n    \"Rancho Cucamonga\",\r\n    \"Etiwanda\",\r\n    \"Eastvale\",\r\n    \"Jurupa Valley\",\r\n    \"Fontana\",\r\n    \"Colton\",\r\n    \"Rialto\",\r\n    \"Sierra Lakes\",\r\n    \"San Bernardino\",\r\n    \"Norco\",\r\n    \"Corona\",\r\n    \"Riverside\",\r\n    \"Baldwin Park\",\r\n    \"Azusa\",\r\n    \"Rowland Heights\",\r\n    \"Loma Linda\",\r\n    \"Redlands\",\r\n    \"Whittier\",\r\n    \"Brea\",\r\n    \"La Habra\"\r\n  ],\r\n  \"aggregateRating\": {\r\n    \"@type\": \"AggregateRating\",\r\n    \"ratingValue\": \"5\",\r\n    \"reviewCount\": \"180\"\r\n  }\r\n}",
-      "{\r\n  \"@context\": \"https://schema.org\",\r\n  \"@type\": \"LocalBusiness\",\r\n  \"name\": \"Tip Top Hybrid\",\r\n  \"description\": \"Toyota Prius Specialists Hybrid Car Repairs, Battery Replacements, & Maintenance Start Your Free Online Estimate Certified Hybrid/EV Technicians Same-Day Appointments Competitive Pricing Transparent Diagnostics Hybrid-Specific Experience Specialized Equipment Hybrid Transaxle & Drivetrain Service Engine & Transmission Replacement Inverter Water Pump Service Inverter & Brake Actuator Repair High-Voltage System Diagnostics & Repair Auto Repair and Service in Upland, CA\",\r\n\"hasMap\": \"https://maps.google.com/?cid=2113706911381666793\",\r\n  \"email\": \"TTACSTIPTOP@yahoo.com\",\r\n  \"image\": \"https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png\",\r\n  \"@id\": \"https://www.tiptophybrid.com/#localbusiness\",\r\n  \"url\": \"https://www.tiptophybrid.com/\",\r\n  \"telephone\": \"+1-909-238-7028\",\r\n  \"priceRange\": \"$\",\r\n  \"address\": {\r\n    \"@type\": \"PostalAddress\",\r\n    \"streetAddress\": \"1894 W 9th St Ste B\",\r\n    \"addressLocality\": \"Upland\",\r\n    \"addressRegion\": \"CA\",\r\n    \"postalCode\": \"91786\",\r\n    \"addressCountry\": \"US\"\r\n  },\r\n  \"geo\": {\r\n    \"@type\": \"GeoCoordinates\",\r\n    \"latitude\": \"34.09524220\",\r\n    \"longitude\": \"-117.68725290\"\r\n  },\r\n  \"aggregateRating\": {\r\n    \"@type\": \"AggregateRating\",\r\n    \"ratingValue\": \"5\",\r\n    \"reviewCount\": \"1\"\r\n  },\r\n  \"additionalType\": [\r\n    \"https://en.wikipedia.org/wiki/Hybrid_electric_vehicle\",\r\n    \"https://en.wikipedia.org/wiki/Lithium_hybrid_organic_battery\"\r\n      ],\r\n  \"openingHoursSpecification\": [{\r\n    \"@type\": \"OpeningHoursSpecification\",\r\n    \"dayOfWeek\": \"Monday\",\r\n    \"opens\": \"08:00\",\r\n    \"closes\": \"19:00\"\r\n  },{\r\n    \"@type\": \"OpeningHoursSpecification\",\r\n    \"dayOfWeek\": \"Tuesday\",\r\n    \"opens\": \"09:00\",\r\n    \"closes\": \"17:00\"\r\n  },{\r\n    \"@type\": \"OpeningHoursSpecification\",\r\n    \"dayOfWeek\": \"Wednesday\",\r\n    \"opens\": \"09:00\",\r\n    \"closes\": \"17:00\"\r\n  },{\r\n    \"@type\": \"OpeningHoursSpecification\",\r\n    \"dayOfWeek\": \"Thursday\",\r\n    \"opens\": \"09:00\",\r\n    \"closes\": \"17:00\"\r\n  },{\r\n    \"@type\": \"OpeningHoursSpecification\",\r\n    \"dayOfWeek\": \"Friday\",\r\n    \"opens\": \"09:00\",\r\n    \"closes\": \"17:00\"\r\n  },{\r\n    \"@type\": \"OpeningHoursSpecification\",\r\n    \"dayOfWeek\": \"Saturday\",\r\n    \"opens\": \"10:00\",\r\n    \"closes\": \"15:00\"\r\n  },{\r\n    \"@type\": \"OpeningHoursSpecification\",\r\n    \"dayOfWeek\": \"Sunday\",\r\n    \"opens\": \"Closed\",\r\n    \"closes\": \"Closed\"\r\n  }]\r\n}",
-      "{\r\n    \"@context\": \"http://schema.org/\",\r\n    \"@type\": \"Product\",\r\n    \"name\": \"Tip Top Hybrid\",\r\n    \"aggregateRating\": {\r\n        \"@type\": \"AggregateRating\",\r\n        \"ratingValue\": \"5\",\r\n        \"bestRating\": \"5\",\r\n        \"reviewCount\": \"7\"\r\n    }\r\n}"
+      "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/\",\"url\":\"https:\\/\\/www.tiptophybrid.com\\/\",\"name\":\"Hybrid Battery Repair & Replacement Expert in Southern CA | Tip Top Hybrid\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#website\"},\"datePublished\":\"2015-04-08T23:39:04+00:00\",\"dateModified\":\"2026-10-09T10:27:56+00:00\",\"description\":\"Tip Top Hybrid is a trusted hybrid battery repair and replacement expert in Southern California. Get a fast, no-pressure estimate from hybrid experts today.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.tiptophybrid.com\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.tiptophybrid.com\\/#website\",\"url\":\"https:\\/\\/www.tiptophybrid.com\\/\",\"name\":\"Tip Top Hybrid\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/www.tiptophybrid.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"}]}",
+      "{\r\n  \"@context\": \"https://schema.org\",\r\n  \"@type\": \"AutoRepair\",\r\n  \"name\": \"Tip Top Hybrid\",\r\n  \"image\": \"https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png\",\r\n  \"url\": \"https://www.tiptophybrid.com/\",\r\n  \"logo\": \"https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png\",\r\n  \"telephone\": \"909-238-7028\",\r\n  \"address\": {\r\n    \"@type\": \"PostalAddress\",\r\n    \"streetAddress\": \"1894 W 9th St\",\r\n    \"addressLocality\": \"Upland\",\r\n    \"addressRegion\": \"CA\",\r\n    \"postalCode\": \"91786\",\r\n    \"addressCountry\": \"US\"\r\n  },\r\n  \"priceRange\": \"$\",\r\n  \"description\": \"Toyota Prius specialists providing hybrid car repairs, battery replacements, maintenance, and diagnostics. Serving Upland, Montclair, Claremont, Pomona, Ontario, Chino, Chino Hills, Rancho Cucamonga, Diamond Bar, Walnut, Covina, West Covina, San Dimas, La Verne, Glendora, El Monte, Etiwanda, Eastvale, Jurupa Valley, Fontana, Colton, Rialto, Sierra Lakes, San Bernardino, Norco, Corona, Riverside, Baldwin Park, Azusa, Rowland Heights, Loma Linda, Redlands, Whittier, Brea, and La Habra.\",\r\n  \"areaServed\": [\r\n    \"Upland\",\r\n    \"Montclair\",\r\n    \"Claremont\",\r\n    \"Pomona\",\r\n    \"Ontario\",\r\n    \"Chino\",\r\n    \"Chino Hills\",\r\n    \"Diamond Bar\",\r\n    \"Walnut\",\r\n    \"Covina\",\r\n    \"West Covina\",\r\n    \"San Dimas\",\r\n    \"La Verne\",\r\n    \"Glendora\",\r\n    \"El Monte\",\r\n    \"Rancho Cucamonga\",\r\n    \"Etiwanda\",\r\n    \"Eastvale\",\r\n    \"Jurupa Valley\",\r\n    \"Fontana\",\r\n    \"Colton\",\r\n    \"Rialto\",\r\n    \"Sierra Lakes\",\r\n    \"San Bernardino\",\r\n    \"Norco\",\r\n    \"Corona\",\r\n    \"Riverside\",\r\n    \"Baldwin Park\",\r\n    \"Azusa\",\r\n    \"Rowland Heights\",\r\n    \"Loma Linda\",\r\n    \"Redlands\",\r\n    \"Whittier\",\r\n    \"Brea\",\r\n    \"La Habra\"\r\n  ],\r\n  \"aggregateRating\": {\r\n    \"@type\": \"AggregateRating\",\r\n    \"ratingValue\": \"5\",\r\n    \"reviewCount\": \"180\"\r\n  }\r\n}"
     ],
     "bodyClass": "home wp-singular page-template page-template-template-blank-4 page-template-template-blank-4-php page page-id-50 wp-theme-pro ehf-header ehf-template-pro ehf-stylesheet-pro x-integrity x-integrity-light x-full-width-layout-active x-full-width-active x-post-meta-disabled elementor-default elementor-kit-317 x-navbar-static-active pro-v6_6_6 e--ua-blink e--ua-chrome e--ua-webkit",
     "images": [
