@@ -68,7 +68,12 @@ export default function Footer() {
             </div>
 
             <h3 className="text-lg font-semibold mb-4 text-brand-primary">Address</h3>
-            <p className="text-sm text-white mb-6">{SITE.address}</p>
+            <p className="text-sm text-white mb-2">{SITE.address}</p>
+            <p className="text-sm mb-6">
+              <a href="/hybrid-vehicle-specialist-upland-ca/" className="text-brand-primary hover:underline transition duration-200">
+                Hybrid Repair in Upland, CA
+              </a>
+            </p>
 
             <h3 className="text-lg font-semibold mb-4 text-brand-primary">Follow Us</h3>
             <div className="flex space-x-4">

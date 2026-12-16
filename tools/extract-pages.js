@@ -60,6 +60,25 @@ function localize(html) {
   );
 }
 
+/** Keep the service-area city paragraph consistent on extraction:
+ *  Upland is the first linked city, and Apple Valley follows Victorville. */
+function enhanceServiceAreaLinks(html) {
+  const UPLAND = '<a href="__ASSET_BASE__/hybrid-vehicle-specialist-upland-ca/">Upland</a>';
+  const APPLE = '<a href="__ASSET_BASE__/hybrid-vehicle-specialist-apple-valley-ca/">Apple Valley</a>';
+  return html.replace(/<p\b[^>]*>\s*Serving\b[\s\S]*?<\/p>/g, (para) => {
+    let out = para
+      .replace(/^(\s*<p\b[^>]*>\s*Serving\s+)Upland,/, `$1${UPLAND},`)
+      .replace(/^(\s*<p\b[^>]*>\s*Serving\s+)<a\b[^>]*href="__ASSET_BASE__\/"[^>]*>Upland<\/a>,/, `$1${UPLAND},`);
+    if (out.includes('Victorville')) {
+      out = out.replace(
+        /((?:<a\b[^>]*>)?Victorville(?:<\/a>)?,)(?!\s*<a\b[^>]*hybrid-vehicle-specialist-apple-valley-ca\/)/,
+        `$1 ${APPLE},`,
+      );
+    }
+    return out;
+  });
+}
+
 /** Extract inner HTML of an Elementor "html.default" widget (service / location pages).
  *  `from` limits the search so the shared header widget is never picked up. */
 function extractElementorHtml(body, from = 0) {
@@ -268,7 +287,7 @@ for (const f of files) {
   const slugPath = slug === 'home' ? '/' : '/' + slug + '/';
   const fragName = (slug === 'home' ? 'home' : slug) + '.html';
   if (content) {
-    fs.writeFileSync(path.join(FRAG, fragName), localize(content));
+    fs.writeFileSync(path.join(FRAG, fragName), enhanceServiceAreaLinks(localize(content)));
   }
 
   // ---- body classes (built once the page type is known) ------------------

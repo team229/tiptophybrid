@@ -42,7 +42,7 @@ export const LANDING_PAGE: PageData = {
 export const HERO_IMAGE = `${ASSET_BASE}/wp-content/uploads/2025/10/c5f52145-0aa6-48a9-88eb-cd6b26d94b03.jpg`;
 
 /** The long "Serving Upland, Montclair, …" paragraph — dropped on the landing page. */
-const CITY_PARAGRAPH = /<p>Serving Upland[\s\S]*?<\/p>/;
+const CITY_PARAGRAPH = /<p>Serving (?:<a [^>]*>)?Upland[\s\S]*?<\/p>/;
 
 /** Service cards link out to the service pages; the landing page keeps visitors in place. */
 const READ_MORE_BUTTON = /<a class="x-btn x-btn-global"[^>]*>Read More<\/a>/g;

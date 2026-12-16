@@ -4,7 +4,8 @@ import { PAGES } from '../data/pages';
 const ORIGIN = 'https://www.tiptophybrid.com';
 
 export const GET: APIRoute = () => {
-  const urls = PAGES.map((p) => ({
+  const EXCLUDED_SLUGS = new Set(['get-in-touch-upland-auto-body-car-repair-services']);
+  const urls = PAGES.filter((p) => !EXCLUDED_SLUGS.has(p.slug)).map((p) => ({
     loc: p.url,
     lastmod: p.seo.modified || undefined,
     changefreq: p.template === 'blog-archive' || p.template === 'entry-content' ? 'weekly' : 'monthly',
