@@ -47,20 +47,6 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'AutoRepair',
-      '@id': 'https://www.tiptophybrid.com/#organization',
-      name: 'Tip Top Hybrid',
-      url: 'https://www.tiptophybrid.com/',
-      telephone: '+1-909-238-7028',
-      aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', reviewCount: '8', bestRating: '5' },
-      review: reviews.map((r) => ({
-        '@type': 'Review',
-        author: { '@type': 'Person', name: r.name },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        reviewBody: r.quote,
-      })),
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [

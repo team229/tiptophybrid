@@ -137,7 +137,8 @@ tiptophybrid/
 * `<title>`, `<meta name="description">`, `robots`, `generator`, `msapplication-TileImage`
 * `canonical`, `rel=next` / `rel=prev` (blog pagination), RSS + favicon links
 * `og:locale / og:type / og:title / og:description / og:url / og:site_name`, `twitter:card`
-* JSON-LD: Yoast graph, `AutoRepair`, `LocalBusiness`, `Product`, `FAQPage` — byte-identical
+* JSON-LD: Yoast graph, one canonical `AutoRepair` block, `FAQPage`, `Service`, `BlogPosting`
+  (Product/LocalBusiness/Article blocks and all aggregateRating/review properties removed)
 * Scripts: GTM (`GTM-KF7BFWB9`), GA4 (`G-6L0VTXRB3V`), Google Ads (`AW-16632046138`),
   Microsoft Clarity (`vmbm134riy`), `call-tracking_9.js`, `wcm/loader.js`, Wordfence,
   Gravity Forms runtime, jQuery + migrate

@@ -210,10 +210,12 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
 /* ---------------- D: schema ---------------- */
 {
   const issues = [];
-  let blocks = 0, badJson = 0, aggregatePages = 0, reviewPages = 0;
+  let blocks = 0, badJson = 0, aggregatePages = 0, reviewPages = 0, aggregateProps = 0, reviewProps = 0;
+  let productNodes = 0, localBusinessNodes = 0, articleNodes = 0;
+  const autoRepairByPage = {}, bpByPage = {}, articleByPage = {};
   const FAQ = [], BP = [], SVC = [];
   for (const [slug, { html }] of Object.entries(pages)) {
-    const parsed = []; let hasFaq = false, hasAgg = false, hasRev = false;
+    const parsed = []; let hasFaq = false, hasAgg = false, hasRev = false; let arNodes = 0, bpNodes = 0, artNodes = 0;
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
       blocks++;
       let obj;
@@ -223,6 +225,13 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
         if (Array.isArray(x)) return x.forEach(walk);
         if (!x || typeof x !== 'object') return;
         if (hasType(x, 'FAQPage')) hasFaq = true;
+        if (hasType(x, 'AutoRepair')) arNodes++;
+        if (hasType(x, 'BlogPosting')) bpNodes++;
+        if (hasType(x, 'Article')) { artNodes++; articleNodes++; }
+        if (hasType(x, 'Product')) productNodes++;
+        if (hasType(x, 'LocalBusiness')) localBusinessNodes++;
+        if (Object.prototype.hasOwnProperty.call(x, 'aggregateRating')) { hasAgg = true; aggregateProps++; }
+        if (Object.prototype.hasOwnProperty.call(x, 'review')) { hasRev = true; reviewProps++; }
         if (hasType(x, 'BlogPosting')) {
           BP.push(slug);
           for (const k of ['headline', 'description', 'image', 'datePublished', 'dateModified', 'author', 'publisher', 'mainEntityOfPage']) if (!x[k]) issues.push({ slug, issue: 'BlogPosting missing ' + k });
@@ -244,14 +253,17 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
           if (x.areaServed !== 'Southern California') issues.push({ slug, issue: 'Service areaServed' });
           if (x.aggregateRating || x.review) issues.push({ slug, issue: 'Service has rating/review' });
         }
-        if (x.aggregateRating) hasAgg = true;
-        if (hasType(x, 'Review') || x.review) hasRev = true;
+        if (hasType(x, 'Review')) hasRev = true;
         for (const v of Object.values(x)) walk(v);
       };
       walk(obj);
     }
     if (hasAgg) aggregatePages++;
     if (hasRev) reviewPages++;
+    autoRepairByPage[slug] = arNodes;
+    bpByPage[slug] = bpNodes;
+    articleByPage[slug] = artNodes;
+    if (BLOG_SLUGS.includes(slug) && (bpNodes !== 1 || artNodes !== 0)) issues.push({ slug, issue: `blog schema BlogPosting=${bpNodes}, Article=${artNodes}` });
     // FAQ validation incl. @type arrays
     const faqs = [];
     const findFaq = (x) => {
@@ -279,12 +291,17 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
   const ar = homeBlocks.find((x) => hasType(x, 'AutoRepair'));
   const graph = homeBlocks.find((x) => Array.isArray(x['@graph']));
   const ws = graph && graph['@graph'].find((x) => hasType(x, 'WebSite'));
-  const homeOk = homeBlocks.length === 2 && ws && ws.name === 'Tip Top Hybrid' && ar && ar['@id'] === 'https://www.tiptophybrid.com/#autorepair' && /Tip-Top-Hybrid-Logo-White\.png$/.test(ar.image) && /Tip-Top-Hybrid-Logo-White\.png$/.test(ar.logo) && String(ar.aggregateRating?.ratingValue) === '5' && String(ar.aggregateRating?.reviewCount) === '180' && !homeHtml.includes('streetviewpixels') && !homeBlocks.some((x) => ['Product', 'LocalBusiness'].includes(x['@type'])) && !homeBlocks.some((x) => Array.isArray(x['@graph']) && x['@graph'].some((n) => ['Product', 'LocalBusiness'].includes(n['@type'])));
+  const homeOk = homeBlocks.length === 2 && ws && ws.name === 'Tip Top Hybrid' && ar && ar['@id'] === 'https://www.tiptophybrid.com/#autorepair' && /Tip-Top-Hybrid-Logo-White\.png$/.test(ar.image) && /Tip-Top-Hybrid-Logo-White\.png$/.test(ar.logo) && !Object.prototype.hasOwnProperty.call(ar, 'aggregateRating') && !Object.prototype.hasOwnProperty.call(ar, 'review') && !homeHtml.includes('streetviewpixels') && !homeBlocks.some((x) => ['Product', 'LocalBusiness'].includes(x['@type'])) && !homeBlocks.some((x) => Array.isArray(x['@graph']) && x['@graph'].some((n) => ['Product', 'LocalBusiness', 'Article'].includes(n['@type'])));
   report.D = {
     jsonLdBlocks: blocks, jsonLdParseErrors: badJson, issues,
     pagesWithBlogPosting: new Set(BP).size, pagesWithService: new Set(SVC).size, pagesWithFAQPage: new Set(FAQ).size,
     faqPages: [...new Set(FAQ)].sort(), servicePages: [...new Set(SVC)].sort(),
     aggregateRatingPages: aggregatePages, reviewSchemaPages: reviewPages,
+    aggregateRatingProperties: aggregateProps, reviewProperties: reviewProps,
+    productNodes, localBusinessNodes, articleNodes,
+    pagesWithExactlyOneAutoRepair: Object.values(autoRepairByPage).filter((n) => n === 1).length,
+    autoRepairCounts: Object.values(autoRepairByPage).reduce((a, n) => { a[n] = (a[n] || 0) + 1; return a; }, {}),
+    pagesWithOneBlogPostingZeroArticle: Object.keys(bpByPage).filter((k) => bpByPage[k] === 1 && articleByPage[k] === 0).length,
     homepage: { blocks: homeBlocks.length, websiteName: ws && ws.name, autoRepairId: ar && ar['@id'], image: ar && ar.image, logo: ar && ar.logo, aggregateRating: ar && ar.aggregateRating, ok: !!homeOk },
   };
 }
@@ -317,7 +334,7 @@ const A = report.A, B = report.B, C = report.C, D = report.D, P = report.prior;
 if (A.scriptsMissingDefer || A.protocolRelativeLinks || A.badMapIframes || A.unminifiedMultiLineAssets.length || A.fontFacesMissingFontDisplay.length) fails.push('A');
 if (B.titlesOver60 || B.titleDuplicates || B.titlesWithoutBrand || B.descriptionsOutOfRange || B.descriptionsWithoutCta || B.descriptionDuplicates || B.h1CountIssues.length || B.headingOrderIssues.length || B.paginationIssues.length || B.locationH1Issues.length || B.blogH1Issues.length || B.oemMultiH1.length) fails.push('B');
 if (C.blogInternalLinkIssues.length || C.serviceRelatedIssues.length || C.genericAnchorTexts || C.emptyAnchorsWithoutLabel || C.imageLinksWithoutAltOrLabel) fails.push('C');
-if (D.jsonLdParseErrors || D.issues.length || !D.homepage.ok || D.pagesWithBlogPosting !== 64 || D.pagesWithService !== 6) fails.push('D');
+if (D.jsonLdParseErrors || D.issues.length || !D.homepage.ok || D.pagesWithBlogPosting !== 64 || D.pagesWithService !== 6 || D.aggregateRatingProperties || D.reviewProperties || D.productNodes || D.localBusinessNodes || D.articleNodes || D.pagesWithExactlyOneAutoRepair !== Object.keys(pages).length) fails.push('D');
 if (!P.robotsExact || !P.sitemapExcludesDuplicateContact || P.pagesLinkingOldDuplicateContactUrl) fails.push('prior');
 console.log(JSON.stringify({
   pages: report.pages,

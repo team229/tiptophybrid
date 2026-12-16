@@ -148,39 +148,67 @@ function extractEntryContent(body) {
   return body.slice(start, j);
 }
 
-/** Homepage JSON-LD cleanup: keep only the Yoast @graph and AutoRepair blocks,
- *  rename the WebSite to the current brand and use the site logo for AutoRepair. */
+/** Schema cleanup applied to every page after extraction:
+ *  - drop Product, LocalBusiness and Article nodes/blocks;
+ *  - strip aggregateRating and review properties from all schema;
+ *  - keep exactly one AutoRepair block (same values as the homepage, with its
+ *    stable @id) and rename the WebSite from the old business name. */
 const HOME_LOGO = 'https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png';
-function refineHomeJsonLd(rawBlocks, parsedBlocks) {
+const HOME_AUTOREPAIR_ID = 'https://www.tiptophybrid.com/#autorepair';
+let canonicalAutoRepair = null;
+
+function cleanSchemaNode(node) {
+  if (Array.isArray(node)) {
+    const out = [];
+    for (const item of node) {
+      const cleaned = cleanSchemaNode(item);
+      if (cleaned !== null) out.push(cleaned);
+    }
+    return out;
+  }
+  if (node && typeof node === 'object') {
+    const type = node['@type'];
+    const dropped = type === 'Product' || type === 'LocalBusiness' || type === 'Article' ||
+      (Array.isArray(type) && type.some((t) => t === 'Product' || t === 'LocalBusiness' || t === 'Article'));
+    if (dropped) return null;
+    const out = {};
+    for (const [key, value] of Object.entries(node)) {
+      if (key === 'aggregateRating' || key === 'review') continue;
+      const cleaned = cleanSchemaNode(value);
+      if (cleaned !== null) out[key] = cleaned;
+    }
+    return out;
+  }
+  return node;
+}
+
+function cleanPageJsonLd(rawBlocks, parsedBlocks) {
   const kept = [];
-  for (let raw of rawBlocks) {
+  let seenAutoRepair = false;
+  for (const raw of rawBlocks) {
     let obj;
     try { obj = JSON.parse(raw); } catch (e) { kept.push(raw); continue; }
-    const type = obj['@type'];
-    if (type === 'Product' || type === 'LocalBusiness') continue;
-    if (Array.isArray(obj['@graph'])) {
-      const website = obj['@graph'].find((n) => n['@type'] === 'WebSite');
-      if (website && website.name === 'Tip Top Auto Electric') {
-        // Preserve the rest of the Yoast graph formatting verbatim.
-        raw = raw.replace('"name":"Tip Top Auto Electric"', '"name":"Tip Top Hybrid"');
-      }
-      kept.push(raw);
-    } else if (type === 'AutoRepair') {
-      raw = raw.replace(
-        /("image"\s*:\s*")https:\/\/streetviewpixels-pa\.googleapis\.com\/[^"]*(")/,
-        `$1${HOME_LOGO}$2`,
-      );
-      // Stable @id so Service schema on the service pages can reference it.
-      if (!/"@id"\s*:/.test(raw)) {
-        raw = raw.replace(
-          /("@type"\s*:\s*"AutoRepair"\s*,)/,
-          '$1\n  "@id": "https://www.tiptophybrid.com/#autorepair",',
-        );
-      }
-      kept.push(raw);
-    } else {
-      kept.push(raw);
+    let cleaned = cleanSchemaNode(obj);
+    if (cleaned === null) continue;
+    if (Array.isArray(cleaned['@graph'])) {
+      const website = cleaned['@graph'].find((n) => n && n['@type'] === 'WebSite');
+      if (website && website.name === 'Tip Top Auto Electric') website.name = 'Tip Top Hybrid';
     }
+    if (cleaned['@type'] === 'AutoRepair') {
+      if (seenAutoRepair) continue;
+      seenAutoRepair = true;
+      cleaned['@id'] = HOME_AUTOREPAIR_ID;
+      if (typeof cleaned.image !== 'string' || /streetviewpixels/.test(cleaned.image)) cleaned.image = HOME_LOGO;
+      if (!cleaned.logo) cleaned.logo = HOME_LOGO;
+      if (canonicalAutoRepair === null) canonicalAutoRepair = cleaned;
+      else if (canonicalAutoRepair.name) cleaned = JSON.parse(JSON.stringify(canonicalAutoRepair));
+      kept.push(JSON.stringify(cleaned, null, 2));
+    } else {
+      kept.push(JSON.stringify(cleaned));
+    }
+  }
+  if (!seenAutoRepair && canonicalAutoRepair) {
+    kept.push(JSON.stringify(canonicalAutoRepair, null, 2));
   }
   rawBlocks.length = 0;
   rawBlocks.push(...kept);
@@ -190,7 +218,7 @@ function refineHomeJsonLd(rawBlocks, parsedBlocks) {
   }
 }
 
-const files = fs.readdirSync(RAW).filter(f => f.endsWith('.html'));
+const files = fs.readdirSync(RAW).filter(f => f.endsWith('.html')).sort((a, b) => (a === 'home.html' ? -1 : b === 'home.html' ? 1 : a.localeCompare(b)));
 const pages = [];
 
 for (const f of files) {
@@ -241,7 +269,7 @@ for (const f of files) {
     }
   }
 
-  if (slug === 'home') refineHomeJsonLd(jsonldRaw, jsonld);
+  cleanPageJsonLd(jsonldRaw, jsonld);
 
   // ---- body classes -----------------------------------------------------
   // jina's DOM serialisation drops the outer <body> attributes, so the theme
