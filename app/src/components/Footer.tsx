@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-brand-primary">Hybrid Services</h3>
+            <h2 className="text-lg font-semibold mb-4 text-brand-primary">Hybrid Services</h2>
             <ul className="space-y-2 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.href}>
@@ -20,7 +20,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-brand-primary">Quick Links</h3>
+            <h2 className="text-lg font-semibold mb-4 text-brand-primary">Quick Links</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="/about-us/" className="hover:text-brand-primary transition duration-200">
@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <h3 className="text-lg font-semibold mb-4 text-brand-primary">Business Mail</h3>
+            <h2 className="text-lg font-semibold mb-4 text-brand-primary">Business Mail</h2>
             <div className="flex items-center space-x-2 mb-6">
               <Mail className="lucide lucide-mail w-5 h-5 text-brand-primary" />
               <a href={`mailto:${SITE.email}`} className="text-sm hover:text-brand-primary transition duration-200">
@@ -67,7 +67,7 @@ export default function Footer() {
               </a>
             </div>
 
-            <h3 className="text-lg font-semibold mb-4 text-brand-primary">Address</h3>
+            <h2 className="text-lg font-semibold mb-4 text-brand-primary">Address</h2>
             <p className="text-sm text-white mb-2">{SITE.address}</p>
             <p className="text-sm mb-6">
               <a href="/hybrid-vehicle-specialist-upland-ca/" className="text-brand-primary hover:underline transition duration-200">
@@ -75,7 +75,7 @@ export default function Footer() {
               </a>
             </p>
 
-            <h3 className="text-lg font-semibold mb-4 text-brand-primary">Follow Us</h3>
+            <h2 className="text-lg font-semibold mb-4 text-brand-primary">Follow Us</h2>
             <div className="flex space-x-4">
               <a
                 href={SITE.social.facebook}

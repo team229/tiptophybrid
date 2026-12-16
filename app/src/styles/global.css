@@ -27,3 +27,14 @@
 body {
   font-family: 'Poppins', sans-serif;
 }
+
+/* Blog archive H1 (added for heading hierarchy) */
+.blog-archive-title {
+  max-width: 1200px;
+  margin: 2rem auto 0.5rem;
+  padding: 0 1.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111827;
+}

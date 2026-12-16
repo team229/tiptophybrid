@@ -8,6 +8,7 @@ import Footer from '../components/Footer';
 import LeadForm from '../components/LeadForm.astro';
 import headParts from '../data/head-parts.json';
 import { ASSET_BASE, withAssetBase } from '../data/content';
+import { resolveSeo } from '../data/seo';
 import type { PageData } from '../data/pages';
 
 interface Props {
@@ -22,9 +23,11 @@ interface Props {
   preloadImage?: string;
   /** Page-specific Cornerstone CSS (see tools/extract-page-css.py). */
   pageCss?: string;
+  /** Optional SEO override key when a page reuses another page's object (e.g. 404). */
+  seoKey?: string;
 }
 
-const { page, variant = 'site', preloadImage, pageCss } = Astro.props;
+const { page, variant = 'site', preloadImage, pageCss, seoKey } = Astro.props;
 const isLanding = variant === 'landing';
 
 /**
@@ -60,7 +63,8 @@ const landingSkipRuntime = /(gravityforms|wp-emoji|comment-reply|elementor)/;
 const runtimeScripts = isLanding
   ? wpRuntime.filter((src) => !landingSkipRuntime.test(src))
   : wpRuntime;
-const { seo, jsonldRaw, bodyClass } = page;
+const { seo: rawSeo, jsonldRaw, bodyClass } = page;
+const seo = resolveSeo(rawSeo, seoKey ?? page.slug);
 const S = headParts.snippets;
 
 /**
