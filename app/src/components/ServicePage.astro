@@ -2,6 +2,7 @@
 import type { ServicePageData } from '../data/services';
 import { SITE } from '../data/site';
 import { bySlug } from '../data/pages';
+import { resolveSeo } from '../data/seo';
 
 interface Props {
   service: ServicePageData;
@@ -67,6 +68,7 @@ const relatedArticles = (RELATED_ARTICLES[service.slug] ?? [])
   .filter((x): x is { href: string; label: string } => x !== null);
 const tel = SITE.phone;
 const telHref = `tel:${SITE.phoneRaw}`;
+const seo = resolveSeo({ title: service.metaTitle, description: service.metaDescription }, service.slug);
 
 const url = `https://www.tiptophybrid.com${Astro.url.pathname}`;
 const schema = {
@@ -77,11 +79,11 @@ const schema = {
       '@id': `${url}#service`,
       name: service.h1,
       serviceType: service.eyebrow,
-      description: service.metaDescription,
+      description: seo.description,
       url,
       provider: {
         '@type': 'AutoRepair',
-        '@id': 'https://www.tiptophybrid.com/#organization',
+        '@id': 'https://www.tiptophybrid.com/#autorepair',
         name: 'Tip Top Hybrid',
         telephone: '+1-909-238-7028',
         address: {
@@ -93,7 +95,7 @@ const schema = {
           addressCountry: 'US',
         },
       },
-      areaServed: ['Upland', 'Montclair', 'Claremont', 'Pomona', 'Rancho Cucamonga', 'Ontario', 'San Bernardino', 'Riverside'].map((name) => ({ '@type': 'City', name })),
+      areaServed: 'Southern California',
     },
     {
       '@type': 'FAQPage',

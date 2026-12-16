@@ -170,6 +170,13 @@ function refineHomeJsonLd(rawBlocks, parsedBlocks) {
         /("image"\s*:\s*")https:\/\/streetviewpixels-pa\.googleapis\.com\/[^"]*(")/,
         `$1${HOME_LOGO}$2`,
       );
+      // Stable @id so Service schema on the service pages can reference it.
+      if (!/"@id"\s*:/.test(raw)) {
+        raw = raw.replace(
+          /("@type"\s*:\s*"AutoRepair"\s*,)/,
+          '$1\n  "@id": "https://www.tiptophybrid.com/#autorepair",',
+        );
+      }
       kept.push(raw);
     } else {
       kept.push(raw);

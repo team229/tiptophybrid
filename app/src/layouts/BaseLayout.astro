@@ -9,6 +9,7 @@ import LeadForm from '../components/LeadForm.astro';
 import headParts from '../data/head-parts.json';
 import { ASSET_BASE, withAssetBase } from '../data/content';
 import { resolveSeo } from '../data/seo';
+import { buildBlogPosting } from '../data/schema';
 import type { PageData } from '../data/pages';
 
 interface Props {
@@ -65,6 +66,8 @@ const runtimeScripts = isLanding
   : wpRuntime;
 const { seo: rawSeo, jsonldRaw, bodyClass } = page;
 const seo = resolveSeo(rawSeo, seoKey ?? page.slug);
+const isBlogPost = page.template === 'entry-content' && page.slug !== 'get-in-touch-upland-auto-body-car-repair-services';
+const extraJsonLd = isBlogPost ? [buildBlogPosting(page, seo)] : [];
 const S = headParts.snippets;
 
 /**
@@ -132,6 +135,7 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
 
     <!-- Structured data (Yoast + the site's own schema blocks), byte-identical. -->
     {jsonldRaw.map((block) => <script type="application/ld+json" set:html={block} />)}
+    {extraJsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
 
     <!-- Tracking: call tracking, Microsoft Clarity, Google Tag Manager, GA4, Google Ads. -->
     {S.callTracking && <Fragment set:html={S.callTracking} />}
