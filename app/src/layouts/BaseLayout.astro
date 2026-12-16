@@ -269,13 +269,13 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
     </div>
 
     <!-- Theme / Elementor runtime — the original loads these at the end of the body. -->
-    {runtimeScripts.map((src) => <script src={src} is:inline></script>)}
+    {runtimeScripts.map((src) => <script src={src} is:inline defer></script>)}
 
     {
       !isLanding && (
         /* Lucide icon set (replaces the unpkg CDN script used by the original).
            The landing page only uses inline SVG, so it skips the 550 KB bundle. */
-        <script src="/vendor/lucide/lucide.js" is:inline></script>
+        <script src="/vendor/lucide/lucide.js" is:inline defer></script>
       )
     }
 
