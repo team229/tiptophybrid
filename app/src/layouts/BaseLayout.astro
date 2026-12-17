@@ -9,7 +9,8 @@ import LeadForm from '../components/LeadForm.astro';
 import headParts from '../data/head-parts.json';
 import { ASSET_BASE, withAssetBase } from '../data/content';
 import { resolveSeo } from '../data/seo';
-import { buildBlogPosting } from '../data/schema';
+import { buildBlogPosting, buildFaqPage } from '../data/schema';
+import { LOCATION_FAQS } from '../data/location-faqs';
 import type { PageData } from '../data/pages';
 
 interface Props {
@@ -67,7 +68,12 @@ const runtimeScripts = isLanding
 const { seo: rawSeo, jsonldRaw, bodyClass } = page;
 const seo = resolveSeo(rawSeo, seoKey ?? page.slug);
 const isBlogPost = page.template === 'entry-content' && page.slug !== 'get-in-touch-upland-auto-body-car-repair-services';
-const extraJsonLd = isBlogPost ? [buildBlogPosting(page, seo)] : [];
+const locationFaqs = LOCATION_FAQS[page.slug];
+const extraJsonLd = isBlogPost
+  ? [buildBlogPosting(page, seo)]
+  : locationFaqs
+    ? [buildFaqPage(page, locationFaqs)]
+    : [];
 const S = headParts.snippets;
 
 /**

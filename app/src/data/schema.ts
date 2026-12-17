@@ -80,4 +80,19 @@ export function buildBlogPosting(page: PageData, seo: SeoData) {
   };
 }
 
+
+/** FAQPage JSON-LD from the same Q/A text shown on the page. */
+export function buildFaqPage(page: PageData, faqs: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${page.url}#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
 export { HOME_AUTOREPAIR_ID, LOGO_URL };
