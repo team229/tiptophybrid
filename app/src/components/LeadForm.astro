@@ -39,6 +39,7 @@ const ENDPOINT = 'https://api-inform.bythub.in/?formId=xIrm3pC4VorJiZG3Tqos';
     if (!config) return;
 
     const endpoint = config.dataset.endpoint;
+    if (!endpoint) return;
     const phone = config.dataset.phone;
     const FORM_SELECTOR = 'form[id^="gform_"]';
 
@@ -55,8 +56,8 @@ const ENDPOINT = 'https://api-inform.bythub.in/?formId=xIrm3pC4VorJiZG3Tqos';
     stripInlineHandlers();
     document.addEventListener('DOMContentLoaded', stripInlineHandlers, { once: true });
 
-    const showError = (form, message) => {
-      let el = form.querySelector('.lead-form-error');
+    const showError = (form: HTMLFormElement, message: string) => {
+      let el = form.querySelector<HTMLElement>('.lead-form-error');
       if (!el) {
         el = document.createElement('p');
         el.className = 'lead-form-error';
@@ -80,7 +81,7 @@ const ENDPOINT = 'https://api-inform.bythub.in/?formId=xIrm3pC4VorJiZG3Tqos';
         form.querySelector('.lead-form-error')?.remove();
 
         const data = new FormData(form);
-        const get = (key) => (data.get(key) || '').toString().trim();
+        const get = (key: string) => (data.get(key) || '').toString().trim();
 
         const name = get('input_1');
         const email = get('input_2');
@@ -96,7 +97,7 @@ const ENDPOINT = 'https://api-inform.bythub.in/?formId=xIrm3pC4VorJiZG3Tqos';
         const details = [...form.querySelectorAll('.gfield')]
           .map((field) => {
             const label = field.querySelector('.gfield_label')?.textContent?.trim() ?? '';
-            const input = field.querySelector('input, textarea, select');
+            const input = field.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select');
             const value = (input?.value ?? '').trim();
             return { label, value };
           })
@@ -110,7 +111,7 @@ const ENDPOINT = 'https://api-inform.bythub.in/?formId=xIrm3pC4VorJiZG3Tqos';
           message: [...details, `Page: ${window.location.href}`].join('\n'),
         };
 
-        const button = form.querySelector('input[type="submit"], button[type="submit"]');
+        const button = form.querySelector<HTMLInputElement | HTMLButtonElement>('input[type="submit"], button[type="submit"]');
         const label = button instanceof HTMLInputElement ? button.value : button?.textContent;
         if (button) {
           button.disabled = true;
@@ -128,8 +129,9 @@ const ENDPOINT = 'https://api-inform.bythub.in/?formId=xIrm3pC4VorJiZG3Tqos';
           });
           if (!response.ok) throw new Error('HTTP ' + response.status);
 
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: 'generate_lead', form: form.id });
+          const w = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+          w.dataLayer = w.dataLayer || [];
+          w.dataLayer.push({ event: 'generate_lead', form: form.id });
 
           const confirmation = document.createElement('div');
           confirmation.className = 'gform_confirmation_message';

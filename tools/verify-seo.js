@@ -169,7 +169,7 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
 
 /* ---------------- C: internal links ---------------- */
 {
-  const blogIssues = [], serviceIssues = [], generic = [], emptyAnchors = [], imageLinksNoAlt = [];
+  const blogIssues = [], serviceIssues = [], generic = [], emptyAnchors = [], imageLinksNoAlt = [], linkedImgsMissingAlt = [];
   let blogServiceLinks = 0, blogFreeLinks = 0, relatedLinks = 0, totalAnchors = 0;
   const GENERIC = new Set(['read more', 'learn more', 'click here', 'read more...', 'learn more...', 'read more →', 'learn more →', 'click here!', 'read more »', 'learn more »']);
   for (const b of BLOG_SLUGS) {
@@ -200,12 +200,17 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
     for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
       totalAnchors++;
       const attrs = m[1], inner = m[2], text = strip(inner);
-      const labelled = /aria-label\s*=|title\s*=/i.test(attrs);
+      const labelled = /(?:aria-label|title)\s*=\s*["'][^"']*[^\s"'][^"']*["']/i.test(attrs);
       if (GENERIC.has(text.toLowerCase())) generic.push({ slug, text, href: (attrs.match(/href="([^"]+)"/i) || [])[1] });
       const imgs = inner.match(/<img\b[^>]*>/gi) || [];
+      for (const im of imgs) {
+        if (!/alt\s*=\s*["'][^"']*[^\s"'][^"']*["']/i.test(im)) {
+          linkedImgsMissingAlt.push({ slug, href: (attrs.match(/href="([^"]+)"/i) || [])[1], img: im.slice(0, 120) });
+        }
+      }
       if (!text) {
         if (imgs.length) {
-          const anyAlt = imgs.some((im) => /alt\s*=\s*["'][^"']+["']/i.test(im));
+          const anyAlt = imgs.some((im) => /alt\s*=\s*["'][^"']*[^\s"'][^"']*["']/i.test(im));
           if (!anyAlt && !labelled) imageLinksNoAlt.push({ slug, href: (attrs.match(/href="([^"]+)"/i) || [])[1] });
         } else if (!labelled) emptyAnchors.push({ slug, attrs: attrs.slice(0, 90) });
       }
@@ -214,8 +219,8 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
   report.C = {
     blogPosts: BLOG_SLUGS.length, blogInternalLinkIssues: blogIssues, blogServiceLinks, blogFreeEstimateLinks: blogFreeLinks,
     servicePages: SERVICE_SLUGS.length, relatedArticlesLinks: relatedLinks, serviceRelatedIssues: serviceIssues,
-    genericAnchorTexts: generic.length, emptyAnchorsWithoutLabel: emptyAnchors.length, imageLinksWithoutAltOrLabel: imageLinksNoAlt.length, totalAnchors,
-    samples: { blogIssues: blogIssues.slice(0, 3), serviceIssues: serviceIssues.slice(0, 3), generic: generic.slice(0, 3), empty: emptyAnchors.slice(0, 3) },
+    genericAnchorTexts: generic.length, emptyAnchorsWithoutLabel: emptyAnchors.length, imageLinksWithoutAltOrLabel: imageLinksNoAlt.length, linkedImagesMissingAlt: linkedImgsMissingAlt.length, totalAnchors,
+    samples: { blogIssues: blogIssues.slice(0, 3), serviceIssues: serviceIssues.slice(0, 3), generic: generic.slice(0, 3), empty: emptyAnchors.slice(0, 3), linkedImgsMissingAlt: linkedImgsMissingAlt.slice(0, 3) },
   };
 }
 
@@ -346,7 +351,7 @@ const fails = [];
 const A = report.A, B = report.B, C = report.C, D = report.D, P = report.prior;
 if (A.scriptsMissingDefer || A.protocolRelativeLinks || A.badMapIframes || A.unminifiedMultiLineAssets.length || A.fontFacesMissingFontDisplay.length) fails.push('A');
 if (B.titlesOver60 || B.titleDuplicates || B.titlesWithoutBrand || B.descriptionsOutOfRange || B.descriptionsWithoutCta || B.descriptionDuplicates || B.h1CountIssues.length || B.headingOrderIssues.length || B.paginationIssues.length || B.locationH1Issues.length || B.blogH1Issues.length || B.oemMultiH1.length) fails.push('B');
-if (C.blogInternalLinkIssues.length || C.serviceRelatedIssues.length || C.genericAnchorTexts || C.emptyAnchorsWithoutLabel || C.imageLinksWithoutAltOrLabel) fails.push('C');
+if (C.blogInternalLinkIssues.length || C.serviceRelatedIssues.length || C.genericAnchorTexts || C.emptyAnchorsWithoutLabel || C.imageLinksWithoutAltOrLabel || C.linkedImagesMissingAlt || C.linkedImagesMissingAlt > 0) fails.push('C');
 if (D.jsonLdParseErrors || D.issues.length || !D.homepage.ok || D.pagesWithBlogPosting !== 64 || D.pagesWithService !== 6 || D.aggregateRatingProperties || D.reviewProperties || D.productNodes || D.localBusinessNodes || D.articleNodes || D.pagesWithExactlyOneAutoRepair !== Object.keys(pages).length) fails.push('D');
 if (!P.robotsExact || !P.sitemapExcludesDuplicateContact || P.pagesLinkingOldDuplicateContactUrl) fails.push('prior');
 console.log(JSON.stringify({

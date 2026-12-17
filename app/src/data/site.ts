@@ -84,7 +84,7 @@ export const SERVICE_CITIES = [
   'Claremont',
   'Pomona',
   'Chino',
-  'Chinohills',
+  'Chino Hills',
   'Diamond bar',
   'Walnut',
   'Covina',

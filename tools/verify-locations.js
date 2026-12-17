@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Verify the 15 rewritten location pages: copy length, uniqueness, FAQ schema, links, metadata. */
+/** Verify all 51 active rewritten location pages (36 new + 15 template): copy length, uniqueness, FAQ schema, links, metadata. */
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -9,8 +9,12 @@ const APP = path.join(ROOT, 'app');
 const DIST = path.join(APP, 'dist');
 const OUT = '/data/tmp/opencode/tiptophybrid-locations-verify.json';
 
-const ORDER = ['upland', 'san-bernardino', 'los-angeles', 'fontana', 'corona', 'redlands', 'yorba-linda', 'el-monte', 'whittier', 'west-covina', 'rialto', 'anaheim', 'glendale', 'rancho-cucamonga', 'riverside'];
-const ALL15 = new Set(ORDER.map((s) => `hybrid-vehicle-specialist-${s}-ca`));
+const USER_ORDER_36 = ['alhambra', 'apple-valley', 'arcade', 'azusa', 'baldwin-park', 'brea', 'chino', 'chinohills', 'claremont', 'colton', 'covina', 'diamond-bar', 'eagle-rock', 'eastvale', 'garden-grove', 'glendora', 'hesperia', 'jurupa-valley', 'la-crescenta', 'la-habra', 'la-puente', 'la-verne', 'loma-linda', 'los-feliz', 'monrovia', 'montclair', 'monterey-park', 'norco', 'pasadena', 'pomona', 'rosemead', 'rowland-heights', 'san-dimas', 'san-gabriel', 'victorville', 'walnut'];
+const ORDER15 = ['upland', 'san-bernardino', 'los-angeles', 'fontana', 'corona', 'redlands', 'yorba-linda', 'el-monte', 'whittier', 'west-covina', 'rialto', 'anaheim', 'glendale', 'rancho-cucamonga', 'riverside'];
+// The 36 remaining pages are listed first so the CLI word-count table follows the
+// user's requested order (alhambra ... walnut); the 15 template pages follow.
+const ORDER = [...USER_ORDER_36, ...ORDER15];
+const ALL51 = new Set(ORDER.map((s) => `hybrid-vehicle-specialist-${s}-ca`));
 const RETIRED = ['rollin-heights', 'pinon-hills', 'phelan', 'hunters-ridge', 'sierra-lakes', 'cajon-junction', 'wrightwood', 'nealeys', 'crestline', 'baldy-mesa', 'glen-helen', 'lugo', 'alray', 'helendale', 'muscoy', 'lytle-creek', 'lake-arrowhead', 'oak-hills', 'adelanto', 'etiwanda'];
 const SERVICE_PATHS = ['/toyota-prius-battery-repair-replacement/', '/inverter-water-pump-service/', '/inverter-brake-actuator-repair/', '/hybrid-transaxle-drivetrain-service/', '/high-voltage-system-repair/', '/hybrid-engine-transmission-replacement/'];
 const overrides = JSON.parse(fs.readFileSync(path.join(APP, 'src/data/seo-overrides.json'), 'utf8'));
@@ -43,7 +47,7 @@ function shingles(text, n = 5) {
 }
 function jaccard(a, b) { let inter = 0; for (const x of a) if (b.has(x)) inter++; return inter / (a.size + b.size - inter); }
 
-const report = { pages: [], duplicates: {}, similarity: {}, failures: [] };
+const report = { pages: [], pageCount: ORDER.length, userOrder36: USER_ORDER_36, template15: ORDER15, duplicates: {}, similarity: {}, failures: [] };
 const pagesData = {};
 for (const slugShort of ORDER) {
   const slug = `hybrid-vehicle-specialist-${slugShort}-ca`;
@@ -80,8 +84,9 @@ for (const slugShort of ORDER) {
   if (servingMatch) {
     // compare with the city list in the pre-rewrite fragment at HEAD
     const headFrag = execFileSync('git', ['-C', ROOT, 'show', `HEAD:app/src/content/${slug}.html`], { encoding: 'utf8' });
-    const headServing = headFrag.match(/<p\b[^>]*>\s*Serving\b[\s\S]*?<\/p>/i)?.[0] || '';
-    rec.cityListExactVsHead = servingMatch[0] === headServing || servingMatch[0].replace(/__ASSET_BASE__/g, '') === headServing.replace(/__ASSET_BASE__/g, '');
+    const headServing = (headFrag.match(/<p\b[^>]*>\s*Serving\b[\s\S]*?<\/p>/i)?.[0] || '').replace(/Chinohills/g, 'Chino Hills');
+    const normalizedServing = servingMatch[0].replace(/Chinohills/g, 'Chino Hills');
+    rec.cityListExactVsHead = normalizedServing === headServing || normalizedServing.replace(/__ASSET_BASE__/g, '') === headServing.replace(/__ASSET_BASE__/g, '');
     rec.cityListLinks = (servingMatch[0].match(/<a\b/g) || []).length;
     rec.cityListHasRetired = RETIRED.some((s) => servingMatch[0].includes(`hybrid-vehicle-specialist-${s}-ca/`));
   }
@@ -113,7 +118,7 @@ for (const slugShort of ORDER) {
   const nearbyHrefs = nearbyIdx >= 0 ? [...bodySec.slice(nearbyIdx).matchAll(/href="(\/hybrid-vehicle-specialist-[^"]+-ca\/)"/gi)].map((m) => m[1].replace(/^\/|\/$/g, '')) : [];
   rec.nearbyLinks = nearbyHrefs;
   rec.nearbyCountOk = nearbyHrefs.length >= 2 && nearbyHrefs.length <= 3;
-  rec.nearbyAllFrom15 = nearbyHrefs.every((s) => ALL15.has(s));
+  rec.nearbyAllFrom51 = nearbyHrefs.every((s) => ALL51.has(s));
   rec.nearbyNoSelf = !nearbyHrefs.includes(slug);
   rec.nearbyTargetsExist = nearbyHrefs.every((s) => fs.existsSync(path.join(DIST, s, 'index.html')));
   // all internal links on the page exist; retired/old links absent
@@ -191,7 +196,7 @@ for (const r of report.pages) {
   if (!r.h2Present) bad.push('missing H2 ' + r.missingH2.join('; '));
   if (r.serviceLinksPresent.length !== 6) bad.push('service links ' + r.serviceLinksPresent.length);
   if (!r.hasFreeEstimateLink || !r.hasPhoneLink) bad.push('CTA links');
-  if (!r.nearbyCountOk || !r.nearbyAllFrom15 || !r.nearbyNoSelf || !r.nearbyTargetsExist) bad.push('nearby links');
+  if (!r.nearbyCountOk || !r.nearbyAllFrom51 || !r.nearbyNoSelf || !r.nearbyTargetsExist) bad.push('nearby links');
   if (r.brokenInternalLinks.length) bad.push('broken links ' + r.brokenInternalLinks.join(','));
   if (r.retiredOrOldLinks.length) bad.push('retired/old links');
   if (r.jsonLdParseErrors) bad.push('JSON-LD parse');
@@ -212,7 +217,7 @@ console.log(JSON.stringify({
   faqExactAll: report.pages.every((r) => r.faqExactMatch),
   autoRepairOneAll: report.pages.every((r) => r.autoRepairBlocks === 1),
   h1All: report.pages.every((r) => r.h1Exact),
-  linksOkAll: report.pages.every((r) => r.serviceLinksPresent.length === 6 && r.hasFreeEstimateLink && r.hasPhoneLink && r.nearbyCountOk && r.nearbyAllFrom15 && r.nearbyNoSelf && r.nearbyTargetsExist && !r.brokenInternalLinks.length && !r.retiredOrOldLinks.length),
+  linksOkAll: report.pages.every((r) => r.serviceLinksPresent.length === 6 && r.hasFreeEstimateLink && r.hasPhoneLink && r.nearbyCountOk && r.nearbyAllFrom51 && r.nearbyNoSelf && r.nearbyTargetsExist && !r.brokenInternalLinks.length && !r.retiredOrOldLinks.length),
   cityListPreservedAll: report.pages.every((r) => r.cityListExactVsHead),
   failures,
 }, null, 2));

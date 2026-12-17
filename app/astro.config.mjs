@@ -28,7 +28,7 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    tailwind({ applyBaseStyles: true }),
+    tailwind({ applyBaseStyles: false }),
   ],
   build: {
     inlineStylesheets: 'always',

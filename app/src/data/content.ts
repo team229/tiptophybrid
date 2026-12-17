@@ -41,3 +41,27 @@ export function withAssetBase(html: string): string {
     .replaceAll('__ASSET_BASE__', ASSET_BASE)
     .replaceAll('https://www.tiptophybrid.com', ASSET_BASE);
 }
+
+export interface FragmentFeatures {
+  form: boolean;
+  slider: boolean;
+  accordion: boolean;
+  map: boolean;
+  elementor: boolean;
+  lucide: boolean;
+}
+
+/** Feature flags used to load page-specific runtime scripts only where needed. */
+export function getFragmentFeatures(name: string): FragmentFeatures {
+  const raw = (fragments.get(name) ?? '')
+    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, '');
+  return {
+    form: /<form\b/i.test(raw),
+    slider: /class="[^"]*\bx-(?:slider|carousel)\b|data-x-element="slider"|class="[^"]*\bx-slide\b/i.test(raw),
+    accordion: /class="[^"]*\bx-acc\b|data-x-element="accordion"/i.test(raw),
+    map: /google\.com\/maps/i.test(raw),
+    elementor: /class="[^"]*\belementor-(?:elementor|section|widget)/i.test(raw),
+    lucide: /<i\b[^>]*class="[^"]*\blucide\b/i.test(raw),
+  };
+}

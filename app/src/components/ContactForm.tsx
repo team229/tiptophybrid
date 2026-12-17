@@ -73,7 +73,7 @@ export default function ContactForm({ formId = 1, action }: Props) {
     <div className="gf_browser_chrome gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework">
       <form
         method="post"
-        enctype="multipart/form-data"
+        encType="multipart/form-data"
         id={`gform_${formId}`}
         action={action ?? cfg.action}
         data-formid={formId}
