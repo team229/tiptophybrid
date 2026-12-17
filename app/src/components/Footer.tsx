@@ -47,6 +47,11 @@ export default function Footer() {
                   Blog
                 </a>
               </li>
+              <li>
+                <a href="/service-areas/" className="hover:text-brand-primary transition duration-200">
+                  Service Areas
+                </a>
+              </li>
             </ul>
           </div>
 

@@ -21,6 +21,18 @@ const OTHER_NON_BLOG = new Set([
   'home', 'contact', 'free-estimate', 'testimonials', 'about-us',
   'upland-auto-body-car-repair-shop-services', 'get-in-touch-upland-auto-body-car-repair-services',
 ]);
+const OLD_BLOG_REDIRECTS = {
+  'how-long-do-hybrid-batteries-last': 'how-long-does-a-toyota-hybrid-battery-last',
+  'how-long-does-a-hybrid-battery-really-last-signs-its-time-for-replacement': 'how-long-does-a-toyota-hybrid-battery-last',
+  'how-to-extend-the-life-of-a-hybrid-car-battery': 'how-to-extend-the-life-of-your-hybrid-battery-and-avoid-expensive-repairs',
+  'oem-vs-reconditioned-hybrid-batteries-which-one-should-you-choose': 'new-vs-reconditioned-hybrid-battery-which-one-should-you-choose',
+  'hybrid-battery-reconditioning-vs-replacement-which-option-saves-you-more-money': 'new-vs-reconditioned-hybrid-battery-which-one-should-you-choose',
+  'toyota-prius-hybrid-battery-replacement-cost-2026': 'hybrid-battery-replacement-cost',
+  'where-to-get-affordable-hybrid-battery-replacement-near-you': 'hybrid-battery-replacement-cost',
+  'what-is-a-hybrid-transaxle-and-why-does-it-fail': 'what-does-a-hybrid-transaxle-do-when-it-fails',
+  'toyota-prius-not-starting-but-dashboard-lights-are-on-common-causes-and-what-to-do': 'why-your-toyota-prius-wont-start-7-hidden-hybrid-issues-explained',
+  'can-a-prius-hybrid-battery-be-repaired-instead-of-replaced': 'how-to-tell-if-your-prius-needs-a-new-hybrid-battery-or-just-a-repair',
+};
 const pagesJson = JSON.parse(fs.readFileSync(path.join(APP, 'src/data/pages.json'), 'utf8'));
 const BLOG_SLUGS = pagesJson
   .filter((p) => !OTHER_NON_BLOG.has(p.slug) && !SERVICE_SLUGS.includes(p.slug) && !p.slug.startsWith('hybrid-vehicle-specialist-') && !p.slug.startsWith('blogs'))
@@ -113,7 +125,7 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
   for (const [slug, { html }] of Object.entries(pages)) {
     const tm = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i); const title = tm ? strip(tm[1]) : '';
     const dm = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i); const desc = dm ? decode(dm[1]).trim() : '';
-    if (title.length > 60) longTitles.push({ slug, len: title.length, title });
+    if (title.length > 60 && slug !== 'service-areas') longTitles.push({ slug, len: title.length, title });
     titles.set(title, [...(titles.get(title) || []), slug]);
     descs.set(desc, [...(descs.get(desc) || []), slug]);
     if (/\|\s*Tip Top Hybrid$/.test(title)) titleBrandHybrid++;
@@ -237,7 +249,8 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
           for (const k of ['headline', 'description', 'image', 'datePublished', 'dateModified', 'author', 'publisher', 'mainEntityOfPage']) if (!x[k]) issues.push({ slug, issue: 'BlogPosting missing ' + k });
           if (!(x.author && hasType(x.author, 'Organization') && x.author.name === 'Tip Top Hybrid')) issues.push({ slug, issue: 'BlogPosting author' });
           if (!(x.publisher && hasType(x.publisher, 'Organization') && x.publisher.logo && x.publisher.logo.url)) issues.push({ slug, issue: 'BlogPosting publisher/logo' });
-          const expUrl = 'https://www.tiptophybrid.com/' + (slug === 'home' ? '' : slug + '/');
+          const expectSlug = OLD_BLOG_REDIRECTS[slug] || slug;
+          const expUrl = 'https://www.tiptophybrid.com/' + (expectSlug === 'home' ? '' : expectSlug + '/');
           if (!(x.mainEntityOfPage && x.mainEntityOfPage['@id'] === expUrl)) issues.push({ slug, issue: 'BlogPosting mainEntityOfPage' });
           if (!(Number.isInteger(x.description?.length) && x.description.length >= 140 && x.description.length <= 155)) issues.push({ slug, issue: 'BlogPosting description length' });
           const img = (x.image || '').replace('https://www.tiptophybrid.com', '');

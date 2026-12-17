@@ -1,8 +1,35 @@
 import type { PageData, SeoData } from './pages';
 import { SITE } from './site';
+import { REMAINING_SERVICE_AREA_CITIES } from './service-areas';
 
 const HOME_AUTOREPAIR_ID = 'https://www.tiptophybrid.com/#autorepair';
 const LOGO_URL = 'https://www.tiptophybrid.com/wp-content/uploads/2025/05/Tip-Top-Hybrid-Logo-White.png';
+
+/** The single canonical AutoRepair block used on every page (no rating/review). */
+export function buildCanonicalAutoRepair() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AutoRepair',
+    '@id': HOME_AUTOREPAIR_ID,
+    name: 'Tip Top Hybrid',
+    image: LOGO_URL,
+    url: 'https://www.tiptophybrid.com/',
+    logo: LOGO_URL,
+    telephone: '909-238-7028',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '1894 W 9th St',
+      addressLocality: 'Upland',
+      addressRegion: 'CA',
+      postalCode: '91786',
+      addressCountry: 'US',
+    },
+    priceRange: '$',
+    description:
+      'Toyota Prius specialists providing hybrid car repairs, battery replacements, maintenance, and diagnostics for drivers across Southern California.',
+    areaServed: REMAINING_SERVICE_AREA_CITIES.map((c) => c.name),
+  };
+}
 
 function collectImageUrls(node: unknown, out: string[] = []): string[] {
   if (Array.isArray(node)) {

@@ -117,9 +117,9 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     related: [
       { label: 'Hybrid battery health test: what we check', href: '/hybrid-battery-health-test/' },
-      { label: 'Repair or replace a Prius battery?', href: '/can-a-prius-hybrid-battery-be-repaired-instead-of-replaced/' },
+      { label: 'Repair or replace a Prius battery?', href: '/how-to-tell-if-your-prius-needs-a-new-hybrid-battery-or-just-a-repair/' },
       { label: 'P0A80 code explained', href: '/toyota-prius-p0a80-code-what-it-means-and-what-to-do-next/' },
-      { label: 'How long hybrid batteries last', href: '/how-long-does-a-hybrid-battery-really-last-signs-its-time-for-replacement/' },
+      { label: 'How long hybrid batteries last', href: '/how-long-does-a-toyota-hybrid-battery-last/' },
       { label: 'Hybrid battery replacement cost in 2026', href: '/hybrid-battery-replacement-cost/' },
       { label: 'Heat and hybrid battery life in Southern California', href: '/hybrid-battery-overheating/' },
     ],
@@ -448,7 +448,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       { q: 'How long does the repair take?', a: 'Fluid service is same-day. A transaxle replacement is usually several days depending on parts availability.' },
     ],
     related: [
-      { label: 'What a hybrid transaxle does', href: '/what-is-a-hybrid-transaxle-and-why-does-it-fail/' },
+      { label: 'What a hybrid transaxle does', href: '/what-does-a-hybrid-transaxle-do-when-it-fails/' },
       { label: 'What happens when a hybrid transaxle fails', href: '/what-does-a-hybrid-transaxle-do-when-it-fails/' },
       { label: 'What is a transaxle?', href: '/what-is-transaxle-in-a-car/' },
       { label: 'Hybrid engine and transmission replacement', href: '/hybrid-engine-transmission-replacement/' },
@@ -526,7 +526,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     related: [
       { label: 'Hybrid transaxle and drivetrain service', href: '/hybrid-transaxle-drivetrain-service/' },
-      { label: 'What is a hybrid transaxle?', href: '/what-is-a-hybrid-transaxle-and-why-does-it-fail/' },
+      { label: 'What is a hybrid transaxle?', href: '/what-does-a-hybrid-transaxle-do-when-it-fails/' },
       { label: 'Toyota Camry hybrid problems', href: '/common-toyota-camry-hybrid-problems-and-how-to-fix-them/' },
       { label: '15 warning signs your hybrid needs service', href: '/15-warning-signs-your-hybrid-needs-immediate-service/' },
       { label: 'Book a diagnostic', href: '/free-estimate/' },

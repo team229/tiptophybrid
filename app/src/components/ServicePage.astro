@@ -12,11 +12,11 @@ const { service } = Astro.props;
 /** Real blog posts related to each service page (4-6 per service). */
 const RELATED_ARTICLES: Record<string, string[]> = {
   'toyota-prius-battery-repair-replacement': [
-    'how-long-do-hybrid-batteries-last',
-    'toyota-prius-hybrid-battery-replacement-cost-2026',
-    'can-a-prius-hybrid-battery-be-repaired-instead-of-replaced',
+    'how-long-does-a-toyota-hybrid-battery-last',
+    'hybrid-battery-replacement-cost',
+    'how-to-tell-if-your-prius-needs-a-new-hybrid-battery-or-just-a-repair',
     'hybrid-battery-health-test',
-    'oem-vs-reconditioned-hybrid-batteries-which-one-should-you-choose',
+    'new-vs-reconditioned-hybrid-battery-which-one-should-you-choose',
     'hybrid-battery-overheating',
   ],
   'inverter-water-pump-service': [
@@ -36,7 +36,6 @@ const RELATED_ARTICLES: Record<string, string[]> = {
   ],
   'hybrid-transaxle-drivetrain-service': [
     'what-does-a-hybrid-transaxle-do-when-it-fails',
-    'what-is-a-hybrid-transaxle-and-why-does-it-fail',
     'what-is-transaxle-in-a-car',
     '6-possible-reasons-your-car-is-shaking',
     'most-common-suspension-issues',
@@ -56,7 +55,7 @@ const RELATED_ARTICLES: Record<string, string[]> = {
     'common-toyota-camry-hybrid-problems-and-how-to-fix-them',
     '12-common-car-noises-and-what-they-mean',
     'why-your-toyota-prius-is-losing-fuel-economy',
-    'toyota-prius-not-starting-but-dashboard-lights-are-on-common-causes-and-what-to-do',
+    'why-your-toyota-prius-wont-start-7-hidden-hybrid-issues-explained',
   ],
 };
 const relatedArticles = (RELATED_ARTICLES[service.slug] ?? [])
