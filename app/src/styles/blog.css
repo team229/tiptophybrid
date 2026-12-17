@@ -88,11 +88,11 @@
   align-items: center;
   gap: 6px;
   font-size: 0.84rem;
-  color: #6b7d70;
+  color: #4b5563;
 }
 
 .post-byline-sep {
-  color: #b3c2b7;
+  color: #6b7280;
 }
 
 /* ---------- Single post: body copy ---------- */
@@ -215,7 +215,7 @@
   margin-top: 0.7em;
   font-size: 0.84rem;
   line-height: 1.5;
-  color: #6b7d70;
+  color: #4b5563;
   text-align: left;
 }
 
@@ -330,7 +330,7 @@ body.blog .post-meta {
   margin: 0 0 0.85rem;
   font-size: 0.8rem;
   letter-spacing: 0.01em;
-  color: #6b7d70;
+  color: #4b5563;
 }
 
 body.blog .post-meta strong {
@@ -339,7 +339,7 @@ body.blog .post-meta strong {
 }
 
 body.blog .post-meta-sep {
-  color: #b3c2b7;
+  color: #6b7280;
 }
 
 body.blog .entry-content.excerpt p {
@@ -404,7 +404,7 @@ body.blog .x-pagination li {
 
 body.blog .x-pagination .pages {
   margin-right: 8px;
-  color: #6b7d70;
+  color: #4b5563;
   font-size: 0.9rem;
 }
 
@@ -429,13 +429,13 @@ body.blog .x-pagination li a:hover {
 }
 
 body.blog .x-pagination span.current {
-  background: #39b54a;
-  border-color: #39b54a;
+  background: #136d15;
+  border-color: #136d15;
   color: #fff;
 }
 
 body.blog .x-pagination .expand {
-  color: #8b9c90;
+  color: #4b5563;
 }
 
 /* ---------- Small screens ---------- */

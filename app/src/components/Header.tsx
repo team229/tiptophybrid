@@ -111,7 +111,7 @@ export default function Header({ current = '' }: Props) {
           {/* Main navigation */}
           <nav className="flex items-center justify-between py-3">
             <div className="flex flex-col">
-              <a href="/" className="flex-shrink-0">
+              <a href="/" aria-label="Tip Top Hybrid home" className="flex-shrink-0">
                 <img src={SITE.logo} alt="Tip Top Hybrid Logo" width={839} height={168} className="w-auto header-logo-img" />
               </a>
               <div className="hidden md:block text-sm font-semibold text-gray-200 mt-1">
@@ -167,7 +167,7 @@ export default function Header({ current = '' }: Props) {
 
               <a
                 href="/free-estimate/"
-                className="hidden lg:flex items-center bg-green-500 text-white font-bold py-2.5 px-6 rounded-lg shadow-md hover:bg-green-600 transition-colors text-base"
+                className="hidden lg:flex items-center bg-green-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-md hover:bg-green-800 transition-colors text-base"
               >
                 <span>Free Estimate</span>
               </a>
@@ -176,7 +176,7 @@ export default function Header({ current = '' }: Props) {
                 <a
                   href={`tel:${SITE.phoneRaw}`}
                   aria-label={`Call Tip Top Hybrid at ${SITE.phone}`}
-                  className="flex items-center justify-center bg-green-500 text-white p-2 rounded-full shadow-lg"
+                  className="flex items-center justify-center bg-green-700 text-white p-2 rounded-full shadow-lg"
                 >
                   <Phone className="lucide lucide-phone w-5 h-5" />
                 </a>
@@ -300,7 +300,7 @@ export default function Header({ current = '' }: Props) {
             <a
               href="/free-estimate/"
               onClick={() => setMenuOpen(false)}
-              className="block text-center bg-green-500 text-white font-bold py-4 rounded-lg shadow-xl"
+              className="block text-center bg-green-700 text-white font-bold py-4 rounded-lg shadow-xl"
             >
               Get Free Estimate
             </a>
@@ -312,14 +312,14 @@ export default function Header({ current = '' }: Props) {
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-[9999] flex bg-black border-t border-white/10 shadow-[0_-4px_10px_rgba(0,0,0,0.5)]">
         <a
           href={`tel:${SITE.phoneRaw}`}
-          className="flex-1 flex flex-col items-center justify-center py-3 bg-[#111] hover:bg-green-600 transition-colors border-r border-white/5"
+          className="flex-1 flex flex-col items-center justify-center py-3 bg-[#111] hover:bg-green-800 transition-colors border-r border-white/5"
         >
           <PhoneCall className="lucide lucide-phone-call w-5 h-5 text-green-500 mb-1" />
           <span className="text-[10px] font-bold text-white uppercase tracking-wider">Call Now</span>
         </a>
         <a
           href="#gform_wrapper_1"
-          className="flex-1 flex flex-col items-center justify-center py-3 bg-[#111] hover:bg-green-600 transition-colors"
+          className="flex-1 flex flex-col items-center justify-center py-3 bg-[#111] hover:bg-green-800 transition-colors"
         >
           <Mail className="lucide lucide-mail w-5 h-5 text-green-500 mb-1" />
           <span className="text-[10px] font-bold text-white uppercase tracking-wider">Contact</span>

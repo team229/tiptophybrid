@@ -111,7 +111,7 @@ const schema = {
 
 <div class="service-page">
   <!-- Breadcrumb -->
-  <nav class="mx-auto max-w-6xl px-5 pt-6 text-sm text-slate-500" aria-label="Breadcrumb">
+  <nav class="mx-auto max-w-6xl px-5 pt-6 text-sm text-slate-600" aria-label="Breadcrumb">
     <ol class="flex flex-wrap items-center gap-2">
       <li><a class="hover:text-green-700" href="/">Home</a></li>
       <li aria-hidden="true">/</li>
@@ -130,7 +130,7 @@ const schema = {
       </h1>
       <p class="mt-5 text-lg leading-relaxed text-slate-700">{service.answer}</p>
       <div class="mt-7 flex flex-wrap items-center gap-3">
-        <a href={telHref} class="rounded-lg bg-green-600 px-6 py-3 font-bold text-white shadow-sm transition hover:bg-green-700">
+        <a href={telHref} class="rounded-lg bg-green-700 px-6 py-3 font-bold text-white shadow-sm transition hover:bg-green-800">
           Call {tel}
         </a>
         <a href="/free-estimate/" class="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition hover:border-green-600 hover:text-green-700">
@@ -138,9 +138,9 @@ const schema = {
         </a>
       </div>
       <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
-        <li class="flex items-center gap-2"><span class="text-green-600">✓</span> Hybrid-only diagnostics</li>
-        <li class="flex items-center gap-2"><span class="text-green-600">✓</span> Written quote first</li>
-        <li class="flex items-center gap-2"><span class="text-green-600">✓</span> Upland, CA</li>
+        <li class="flex items-center gap-2"><span class="text-green-700">✓</span> Hybrid-only diagnostics</li>
+        <li class="flex items-center gap-2"><span class="text-green-700">✓</span> Written quote first</li>
+        <li class="flex items-center gap-2"><span class="text-green-700">✓</span> Upland, CA</li>
       </ul>
     </div>
     <div>
@@ -193,7 +193,7 @@ const schema = {
       {service.table && (
         <div class="lg:col-span-2">
           <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{service.table.title}</h2>
-          {service.table.note && <p class="mt-2 text-sm text-slate-500">{service.table.note}</p>}
+          {service.table.note && <p class="mt-2 text-sm text-slate-600">{service.table.note}</p>}
           <div class="mt-6 overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full min-w-[560px] border-collapse text-left text-sm">
               <thead class="bg-slate-50">
@@ -220,7 +220,7 @@ const schema = {
   <!-- Pricing -->
   <section class="mx-auto max-w-6xl px-5 py-14">
     <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{service.pricingTitle}</h2>
-    <p class="mt-2 max-w-3xl text-sm text-slate-500">{service.pricingNote}</p>
+    <p class="mt-2 max-w-3xl text-sm text-slate-600">{service.pricingNote}</p>
     <div class="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white">
       <table class="w-full min-w-[560px] border-collapse text-left text-sm">
         <thead class="bg-slate-50">
@@ -272,7 +272,7 @@ const schema = {
     <div>
       <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{service.localTitle}</h2>
       {service.local.map((p) => <p class="mt-4 text-[1.02rem] leading-[1.8] text-slate-700">{p}</p>)}
-      <p class="mt-5 text-sm text-slate-500">
+      <p class="mt-5 text-sm text-slate-600">
         Tip Top Hybrid · 1894 W 9th St Ste B, Upland, CA 91786 · <a class="font-semibold text-green-700" href={telHref}>{tel}</a>
       </p>
     </div>
@@ -287,7 +287,7 @@ const schema = {
           <details class="group py-4">
             <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-slate-900">
               <span>{f.q}</span>
-              <span class="mt-1 flex-none text-green-600 transition group-open:rotate-45">+</span>
+              <span class="mt-1 flex-none text-green-700 transition group-open:rotate-45">+</span>
             </summary>
             <p class="mt-3 text-[1.02rem] leading-[1.8] text-slate-600">{f.a}</p>
           </details>

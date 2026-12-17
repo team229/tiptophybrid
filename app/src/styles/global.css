@@ -38,3 +38,16 @@ body {
   font-weight: 700;
   color: #111827;
 }
+
+/* WCAG AA: accent words inside H2 headings sit on light sections */
+h2 .textgradient {
+  color: #15803d !important;
+}
+
+/* WCAG AA contrast for the 404 page and the retired duplicate contact page */
+.contrast-copy, .contrast-copy p { color: #374151 !important; }
+.contrast-copy a { color: #15803d !important; text-decoration: underline; }
+.page-id-get-in-touch-upland-auto-body-car-repair-services .x-column,
+.page-id-get-in-touch-upland-auto-body-car-repair-services .man,
+.page-id-get-in-touch-upland-auto-body-car-repair-services .man strong,
+.page-id-get-in-touch-upland-auto-body-car-repair-services .x-column strong { color: #374151 !important; }
