@@ -64,7 +64,6 @@ export const BLOG_POSTS = PAGES.filter((p) => {
       'inverter-brake-actuator-repair',
       'high-voltage-system-repair',
       'toyota-prius-battery-repair-replacement',
-      'upland-auto-body-car-repair-shop-services',
       'get-in-touch-upland-auto-body-car-repair-services',
     ].includes(p.slug)
   )

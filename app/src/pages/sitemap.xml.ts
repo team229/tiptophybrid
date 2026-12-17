@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { PAGES, type PageData } from '../data/pages';
-import { MERGED_BLOG_REDIRECTS, RETIRED_LOCATION_PAGE_SLUGS } from '../data/redirects';
+import { MERGED_BLOG_REDIRECTS, RETIRED_LOCATION_PAGE_SLUGS, CONSOLIDATED_PAGE_REDIRECTS } from '../data/redirects';
 
 const ORIGIN = 'https://www.tiptophybrid.com';
 /** Commit immediately before the recent speed/SEO/image work (WebP + SEO + merges). */
@@ -60,7 +60,6 @@ const COMPONENT_FILES: Record<string, string[]> = {
   'about-us': ['app/src/components/AboutPage.astro'],
   contact: ['app/src/components/ContactPage.astro', 'app/src/components/ContactForm.tsx'],
   testimonials: ['app/src/components/TestimonialsPage.astro'],
-  'upland-auto-body-car-repair-shop-services': ['app/src/components/ServicesHub.astro'],
   'toyota-prius-battery-repair-replacement': ['app/src/components/ServicePage.astro', 'app/src/data/services.ts'],
   'inverter-water-pump-service': ['app/src/components/ServicePage.astro', 'app/src/data/services.ts'],
   'inverter-brake-actuator-repair': ['app/src/components/ServicePage.astro', 'app/src/data/services.ts'],
@@ -102,6 +101,7 @@ export const GET: APIRoute = () => {
     'get-in-touch-upland-auto-body-car-repair-services',
     ...Object.keys(MERGED_BLOG_REDIRECTS),
     ...RETIRED_LOCATION_PAGE_SLUGS,
+    ...Object.keys(CONSOLIDATED_PAGE_REDIRECTS),
   ]);
 
   const changedFiles = getChangedFiles();

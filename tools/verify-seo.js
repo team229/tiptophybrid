@@ -19,7 +19,7 @@ const SERVICE_SLUGS = [
 ];
 const OTHER_NON_BLOG = new Set([
   'home', 'contact', 'free-estimate', 'testimonials', 'about-us',
-  'upland-auto-body-car-repair-shop-services', 'get-in-touch-upland-auto-body-car-repair-services',
+  'get-in-touch-upland-auto-body-car-repair-services',
 ]);
 const OLD_BLOG_REDIRECTS = {
   'how-long-do-hybrid-batteries-last': 'how-long-does-a-toyota-hybrid-battery-last',
@@ -338,11 +338,20 @@ const report = { pages: htmlFiles.length, A: {}, B: {}, C: {}, D: {}, prior: {} 
     if (html.includes('hybrid-vehicle-specialist-apple-valley-ca/')) appleLinks++;
     if (html.includes('hybrid-vehicle-specialist-upland-ca/')) uplandLinks++;
   }
+  const oldAutoBody = 'upland-auto-body-car-repair-shop-services';
+  const oldAutoBodyPageInDist = fs.existsSync(path.join(DIST, oldAutoBody, 'index.html'));
+  let oldAutoBodyHrefCount = 0, oldAutoBodyMentionPages = 0;
+  for (const [, { html }] of Object.entries(pages)) {
+    const c = (html.match(/href="[^"]*upland-auto-body-car-repair-shop-services[^"]*"/g) || []).length;
+    if (c) { oldAutoBodyHrefCount += c; oldAutoBodyMentionPages++; }
+  }
   report.prior = {
     robotsExact: robots === expectedRobots, robotsText: robots,
     sitemapExcludesDuplicateContact: !sitemap.includes(oldDup), sitemapUrls: (sitemap.match(/<url>/g) || []).length,
     pagesLinkingOldDuplicateContactUrl: oldDupHrefPages, pagesWithUplandFooterLink: uplandFooterPages,
     pagesLinkingUpland: uplandLinks, pagesLinkingAppleValley: appleLinks,
+    oldAutoBodyPageInDist, oldAutoBodyHrefCount, oldAutoBodyMentionPages,
+    oldAutoBodyInSitemap: sitemap.includes(oldAutoBody),
   };
 }
 
@@ -353,7 +362,7 @@ if (A.scriptsMissingDefer || A.protocolRelativeLinks || A.badMapIframes || A.unm
 if (B.titlesOver60 || B.titleDuplicates || B.titlesWithoutBrand || B.descriptionsOutOfRange || B.descriptionsWithoutCta || B.descriptionDuplicates || B.h1CountIssues.length || B.headingOrderIssues.length || B.paginationIssues.length || B.locationH1Issues.length || B.blogH1Issues.length || B.oemMultiH1.length) fails.push('B');
 if (C.blogInternalLinkIssues.length || C.serviceRelatedIssues.length || C.genericAnchorTexts || C.emptyAnchorsWithoutLabel || C.imageLinksWithoutAltOrLabel || C.linkedImagesMissingAlt || C.linkedImagesMissingAlt > 0) fails.push('C');
 if (D.jsonLdParseErrors || D.issues.length || !D.homepage.ok || D.pagesWithBlogPosting !== 64 || D.pagesWithService !== 6 || D.aggregateRatingProperties || D.reviewProperties || D.productNodes || D.localBusinessNodes || D.articleNodes || D.pagesWithExactlyOneAutoRepair !== Object.keys(pages).length) fails.push('D');
-if (!P.robotsExact || !P.sitemapExcludesDuplicateContact || P.pagesLinkingOldDuplicateContactUrl) fails.push('prior');
+if (!P.robotsExact || !P.sitemapExcludesDuplicateContact || P.pagesLinkingOldDuplicateContactUrl || P.oldAutoBodyPageInDist || P.oldAutoBodyHrefCount || P.oldAutoBodyInSitemap) fails.push('prior');
 console.log(JSON.stringify({
   pages: report.pages,
   A: A, B: { ...B, h1CountIssues: B.h1CountIssues.length, headingOrderIssues: B.headingOrderIssues.length, paginationIssues: B.paginationIssues.length, locationH1Issues: B.locationH1Issues.length, blogH1Issues: B.blogH1Issues.length, oemMultiH1: B.oemMultiH1.length },

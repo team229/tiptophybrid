@@ -48,3 +48,8 @@ export const RETIRED_LOCATION_PATHS = RETIRED_LOCATION_SLUGS.map(
 export const MERGED_BLOG_PATHS = Object.fromEntries(
   Object.entries(MERGED_BLOG_REDIRECTS).map(([oldSlug, keepSlug]) => [`/${oldSlug}/`, `/${keepSlug}/`]),
 ) as Record<string, string>;
+
+/** Consolidated duplicate pages: old slug -> destination path (edge 301s handled by Operations). */
+export const CONSOLIDATED_PAGE_REDIRECTS: Record<string, string> = {
+  'upland-auto-body-car-repair-shop-services': '/hybrid-vehicle-specialist-upland-ca/',
+};

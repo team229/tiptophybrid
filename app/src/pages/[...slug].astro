@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicePage from '../components/ServicePage.astro';
-import ServicesHub from '../components/ServicesHub.astro';
 import TestimonialsPage from '../components/TestimonialsPage.astro';
 import AboutPage from '../components/AboutPage.astro';
 import ContactPage from '../components/ContactPage.astro';
 import { getFragment } from '../data/content';
 import { getPage, PAGES, bySlug } from '../data/pages';
 import { SERVICE_PAGES } from '../data/services';
+import { CONSOLIDATED_PAGE_REDIRECTS } from '../data/redirects';
 
 export function getStaticPaths() {
-  return PAGES.filter((p) => p.slug !== 'home').map((page) => ({
+  return PAGES.filter((p) => p.slug !== 'home' && !(p.slug in CONSOLIDATED_PAGE_REDIRECTS)).map((page) => ({
     // `blogs__page__2` becomes the nested URL /blogs/page/2/
     params: { slug: page.slug.replace('__page__', '/page/') },
     props: { page },
@@ -91,8 +91,6 @@ if (page.template === 'blog-archive') {
 <BaseLayout page={page} pageCss={pageCss}>
   {service && <ServicePage service={service} />}
 
-  {page.slug === 'upland-auto-body-car-repair-shop-services' && <ServicesHub />}
-
   {page.slug === 'testimonials' && <TestimonialsPage />}
 
   {page.slug === 'about-us' && <AboutPage />}
@@ -102,7 +100,7 @@ if (page.template === 'blog-archive') {
   {
     page.template === 'cs-content' &&
       !service &&
-      !['upland-auto-body-car-repair-shop-services', 'testimonials', 'about-us', 'contact'].includes(page.slug) && (
+      !['testimonials', 'about-us', 'contact'].includes(page.slug) && (
         <div class="x-main full" role="main">
           <article
             id={`post-${page.slug}`}
