@@ -156,18 +156,43 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
     {jsonldRaw.map((block) => <script type="application/ld+json" set:html={block} />)}
     {extraJsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
 
-    <!-- Tracking: call tracking, Microsoft Clarity, Google Tag Manager, GA4, Google Ads. -->
-    {S.callTracking && <Fragment set:html={S.callTracking} />}
-    {S.clarityLoader && <Fragment set:html={S.clarityLoader} />}
-    {S.clarityTag && <Fragment set:html={S.clarityTag} />}
-    {S.clarityTagGtm && <Fragment set:html={S.clarityTagGtm} />}
-    {S.gtmAsync && <Fragment set:html={S.gtmAsync} />}
-    {S.gtmInline && <Fragment set:html={S.gtmInline} />}
-    {S.ga4Loader && <Fragment set:html={S.ga4Loader} />}
-    {S.ga4Inline && <Fragment set:html={S.ga4Inline} />}
-    {S.adsLoader && <Fragment set:html={S.adsLoader} />}
-    {S.adsInline && <Fragment set:html={S.adsInline} />}
-    {S.wcmLoader && <Fragment set:html={S.wcmLoader} />}
+    <!-- Third-party tags start after the page has loaded (or on the first user
+         interaction) so they stay off the critical path. GTM is the single
+         source for GA4, Google Ads and Microsoft Clarity (all configured in the
+         container); call tracking loads alongside it. No second copy of any
+         tag is printed here. -->
+    <script is:inline>
+      (function () {
+        var started = false;
+        function start() {
+          if (started) return;
+          started = true;
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', 'GTM-KF7BFWB9');
+          var wcm = document.createElement('script');
+          wcm.async = true;
+          wcm.src = 'https://www.gstatic.com/wcm/loader.js';
+          document.head.appendChild(wcm);
+          var call = document.createElement('script');
+          call.async = true;
+          call.src = 'https://www.gstatic.com/call-tracking/call-tracking_9.js';
+          document.head.appendChild(call);
+        }
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true });
+        ['pointerdown', 'keydown', 'touchstart'].forEach(function (event) {
+          window.addEventListener(event, start, { once: true, passive: true });
+        });
+      })();
+    </script>
 
     <!-- Gravity Forms runtime + jQuery, loaded in the head exactly like the original
          so the inline `gform.initializeOnLoaded()` calls further down the page work. -->
