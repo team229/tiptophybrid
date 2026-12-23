@@ -67,46 +67,18 @@ h2 .textgradient {
 
 /* ---------------------------------------------------------------------------
  * Mobile fixes (2026-12-23)
+ * The hero and form rules now live in the inline critical CSS in BaseLayout so
+ * they apply at first paint (no layout shift). Keep only paint-time rules here.
  * ------------------------------------------------------------------------- */
 
-/* Hero benefits list: one full-width column below 768px, title 18-20px.
-   The desktop two-column layout is untouched. */
-@media (max-width: 767px) {
-  .x-row-inner:has(> .x-col > .x-feature-list) {
-    flex-wrap: wrap;
-  }
-  .x-col:has(> .x-feature-list) {
-    width: 100%;
-    max-width: 100%;
-    flex-basis: 100% !important;
-  }
-  .x-feature-list {
-    width: 100%;
-  }
-  .x-feature-list > .x-feature-box {
-    width: 100%;
-    max-width: none;
-  }
-  .x-feature-list .x-feature-box-content {
-    display: block;
-  }
-  .x-feature-list .x-feature-box-title {
-    font-size: 19px;
-    line-height: 1.35;
-  }
+/* "Send a message!" buttons: near-black text on the bright green fill keeps the
+   design but clears WCAG AA (9.8:1; white on #00df31 was 1.81:1). */
+.x-anchor.x-anchor-button.sms-contrast .x-anchor-text-primary {
+  color: #111827 !important;
 }
-
-/* /free-estimate/: 16px side padding for the text and form on phones. */
-@media (max-width: 767px) {
-  body.page-id-free-estimate .entry-content .x-text,
-  body.page-id-free-estimate .entry-content .x-form-integration,
-  body.page-id-free-estimate .entry-content .gform_wrapper {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  body.page-id-free-estimate .entry-content .gform_wrapper {
-    box-sizing: border-box;
-  }
+.x-anchor.x-anchor-button.sms-contrast:hover .x-anchor-text-primary,
+.x-anchor.x-anchor-button.sms-contrast:focus .x-anchor-text-primary {
+  color: #000000 !important;
 }
 
 /* Hero readability: a slightly darker photo overlay and a lighter green keep

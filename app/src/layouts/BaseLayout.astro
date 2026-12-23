@@ -7,6 +7,7 @@ import MobileCtaBar from '../components/landing/MobileCtaBar.astro';
 import Footer from '../components/Footer';
 import LeadForm from '../components/LeadForm.astro';
 import headParts from '../data/head-parts.json';
+import homeHeroCriticalCss from '../data/home-hero-critical.css?raw';
 import { ASSET_BASE, withAssetBase, getFragmentFeatures } from '../data/content';
 import { resolveSeo } from '../data/seo';
 import { buildBlogPosting, buildFaqPage } from '../data/schema';
@@ -32,6 +33,9 @@ interface Props {
 
 const { page, variant = 'site', preloadImage, pageCss, seoKey } = Astro.props;
 const isLanding = variant === 'landing';
+// Pages whose hero carries the benefits list (homepage + city location pages).
+// Their one-column mobile rules must be in the first-paint CSS to avoid CLS.
+const isHeroPage = page.slug === 'home' || page.slug.startsWith('hybrid-vehicle-specialist-');
 
 /**
  * The WordPress runtime the captured markup needs. The landing page answers the
@@ -227,6 +231,43 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
     ))}
 
     {pageCss && <style is:inline set:html={pageCss} />}
+
+    <!-- Homepage hero: first-paint layout/typography extracted from the full
+         stylesheet so the H1 does not reflow when the non-blocking CSS arrives. -->
+    {page.slug === 'home' && <style is:inline set:html={homeHeroCriticalCss} />}
+
+    <!-- First-paint mobile rules. Kept inline (after the page CSS, so they win)
+         because the main stylesheet loads non-blocking and would otherwise
+         re-layout the hero after paint (CLS). -->
+    {
+      isHeroPage && (
+        <style is:inline set:html={`@media (max-width:767px){
+  .x-row-inner:has(> .x-col > .x-feature-list){flex-wrap:wrap}
+  .x-col:has(> .x-feature-list){width:100%;max-width:100%;flex-basis:100% !important}
+  .x-feature-list{width:100%}
+  .x-feature-list > .x-feature-box{width:100%;max-width:none}
+  .x-feature-list .x-feature-box-content{display:block}
+  .x-feature-list .x-feature-box-title{font-size:19px;line-height:1.35}
+}`} />
+      )
+    }
+    {
+      page.slug === 'free-estimate' && (
+        <style is:inline set:html={`@media (max-width:767px){
+  body.page-id-free-estimate .entry-content .x-text,
+  body.page-id-free-estimate .entry-content .x-form-integration{padding-left:16px;padding-right:16px;box-sizing:border-box}
+  body.page-id-free-estimate .entry-content .gform_wrapper{padding-left:0;padding-right:0;box-sizing:border-box}
+  body.page-id-free-estimate .gform_wrapper ul.gform_fields{margin:0;padding:0}
+  body.page-id-free-estimate .gform_wrapper li.gfield{padding-left:0 !important;padding-right:0 !important;margin-left:0 !important;margin-right:0 !important}
+  body.page-id-free-estimate .gform_wrapper .ginput_container,
+  body.page-id-free-estimate .gform_wrapper .ginput_container input,
+  body.page-id-free-estimate .gform_wrapper .ginput_container textarea,
+  body.page-id-free-estimate .gform_wrapper .ginput_container select{width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin-left:0 !important;min-width:0 !important}
+  body.page-id-free-estimate .gform_wrapper .gform_footer{padding-left:0 !important;padding-right:0 !important;margin-left:0 !important}
+  body.page-id-free-estimate .gform_wrapper .gform_footer input[type=submit]{box-sizing:border-box}
+}`} />
+      )
+    }
 
     {
       isLanding && (

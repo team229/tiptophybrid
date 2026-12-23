@@ -40220,33 +40220,10 @@
             ]
           }
         ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "7 Signs Your Prius Hybrid Battery Is Failing",
-        "description": "Is your Prius hybrid battery going bad? Learn the warning signs, from the red triangle warning light and poor fuel economy to engine running constantly, and.",
-        "author": {
-          "@type": "Person",
-          "name": "Jacob Hilo"
-        },
-        "publisher": {
-          "@type": "AutoRepair",
-          "name": "Tip Top Hybrid",
-          "url": "https://www.tiptophybrid.com/"
-        },
-        "datePublished": "2026-12-01T09:00:00-08:00",
-        "dateModified": "2026-12-01T09:00:00-08:00",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/"
-        },
-        "inLanguage": "en-US"
       }
     ],
     "jsonldRaw": [
-      "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/\", \"url\": \"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/\", \"name\": \"7 Signs Your Prius Hybrid Battery Is Failing\", \"isPartOf\": {\"@id\": \"https://www.tiptophybrid.com/#website\"}, \"datePublished\": \"2026-12-01T09:00:00-08:00\", \"dateModified\": \"2026-12-01T09:00:00-08:00\", \"breadcrumb\": {\"@id\": \"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/#breadcrumb\"}, \"inLanguage\": \"en-US\"}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.tiptophybrid.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"blogs\", \"item\": \"https://www.tiptophybrid.com/blogs/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"7 Signs Your Prius Hybrid Battery Is Failing\"}]}]}",
-      "{\"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"7 Signs Your Prius Hybrid Battery Is Failing\", \"description\": \"Is your Prius hybrid battery going bad? Learn the warning signs, from the red triangle warning light and poor fuel economy to engine running constantly, and.\", \"author\": {\"@type\": \"Person\", \"name\": \"Jacob Hilo\"}, \"publisher\": {\"@type\": \"AutoRepair\", \"name\": \"Tip Top Hybrid\", \"url\": \"https://www.tiptophybrid.com/\"}, \"datePublished\": \"2026-12-01T09:00:00-08:00\", \"dateModified\": \"2026-12-01T09:00:00-08:00\", \"mainEntityOfPage\": {\"@type\": \"WebPage\", \"@id\": \"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/\"}, \"inLanguage\": \"en-US\"}"
+      "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/\",\"url\":\"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/\",\"name\":\"7 Signs Your Prius Hybrid Battery Is Failing\",\"isPartOf\":{\"@id\":\"https://www.tiptophybrid.com/#website\"},\"datePublished\":\"2026-12-01T09:00:00-08:00\",\"dateModified\":\"2026-12-01T09:00:00-08:00\",\"breadcrumb\":{\"@id\":\"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.tiptophybrid.com/signs-prius-hybrid-battery-failing/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.tiptophybrid.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"blogs\",\"item\":\"https://www.tiptophybrid.com/blogs/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"7 Signs Your Prius Hybrid Battery Is Failing\"}]}]}"
     ],
     "bodyClass": "wp-singular single single-post post-signs-prius-hybrid-battery-failing post-signs-prius-hybrid-battery-failing category-blog wp-theme-pro x-integrity x-full-width-layout-active elementor-default",
     "images": [
