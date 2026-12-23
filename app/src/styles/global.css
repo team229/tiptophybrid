@@ -64,3 +64,68 @@ h2 .textgradient {
   object-position: 75% 50%;
 }
 .home-hero-bg .x-bg-layer-upper-color { position: absolute; inset: 0; z-index: 1; }
+
+/* ---------------------------------------------------------------------------
+ * Mobile fixes (2026-12-23)
+ * ------------------------------------------------------------------------- */
+
+/* Hero benefits list: one full-width column below 768px, title 18-20px.
+   The desktop two-column layout is untouched. */
+@media (max-width: 767px) {
+  .x-row-inner:has(> .x-col > .x-feature-list) {
+    flex-wrap: wrap;
+  }
+  .x-col:has(> .x-feature-list) {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: 100% !important;
+  }
+  .x-feature-list {
+    width: 100%;
+  }
+  .x-feature-list > .x-feature-box {
+    width: 100%;
+    max-width: none;
+  }
+  .x-feature-list .x-feature-box-content {
+    display: block;
+  }
+  .x-feature-list .x-feature-box-title {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+}
+
+/* /free-estimate/: 16px side padding for the text and form on phones. */
+@media (max-width: 767px) {
+  body.page-id-free-estimate .entry-content .x-text,
+  body.page-id-free-estimate .entry-content .x-form-integration,
+  body.page-id-free-estimate .entry-content .gform_wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  body.page-id-free-estimate .entry-content .gform_wrapper {
+    box-sizing: border-box;
+  }
+}
+
+/* Hero readability: a slightly darker photo overlay and a lighter green keep
+   the headline above the WCAG AA contrast floor on every hero image. */
+.x-bg-layer-upper-color {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+h1 .textgradient {
+  color: #a7f3b0;
+}
+
+/* Sources appended to blog posts. */
+.post-sources {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+.post-sources a {
+  text-decoration: underline;
+}

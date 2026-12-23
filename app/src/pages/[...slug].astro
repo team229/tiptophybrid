@@ -54,7 +54,7 @@ function byline(html: string, published?: string, modified?: string): string {
   const mins = readingMinutes(html);
   const pub = formatDate(published);
   const mod = formatDate(modified);
-  const updated = mod && mod !== pub ? `<span class="post-byline-sep">·</span><span>Updated ${mod}</span>` : '';
+  const updated = mod && mod !== pub ? `<span class="post-byline-sep">·</span><span>Updated <time datetime="${modified}">${mod}</time></span>` : '';
   return `<div class="post-byline">
   <span class="post-avatar" aria-hidden="true">JH</span>
   <div class="post-byline-text">

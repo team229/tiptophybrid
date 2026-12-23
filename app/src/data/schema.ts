@@ -1,5 +1,4 @@
 import type { PageData, SeoData } from './pages';
-import { SITE } from './site';
 import { REMAINING_SERVICE_AREA_CITIES } from './service-areas';
 
 const HOME_AUTOREPAIR_ID = 'https://www.tiptophybrid.com/#autorepair';
@@ -70,7 +69,7 @@ export function buildBlogPosting(page: PageData, seo: SeoData) {
     image,
     datePublished,
     dateModified,
-    author: { '@type': 'Organization', name: 'Tip Top Hybrid', url: SITE.origin + '/' },
+    author: { '@type': 'Person', name: 'Jacob Hilo' },
     publisher: {
       '@type': 'Organization',
       name: 'Tip Top Hybrid',
