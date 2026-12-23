@@ -58,7 +58,7 @@ function byline(html: string, published?: string, modified?: string): string {
   return `<div class="post-byline">
   <span class="post-avatar" aria-hidden="true">JH</span>
   <div class="post-byline-text">
-    <span class="post-byline-author">By <strong>${AUTHOR}</strong></span>
+    <span class="post-byline-author">By <strong><a href="/author/jacob-hilo/">${AUTHOR}</a></strong></span>
     <span class="post-byline-dates">${pub ? `<time datetime="${published}">${pub}</time>` : ''}<span class="post-byline-sep">·</span><span>${mins} min read</span>${updated}</span>
   </div>
 </div>`;
@@ -72,6 +72,17 @@ if (page.template === 'entry-content') {
   // Remove any hand-written byline, then add the shared one under the H1.
   content = content.replace(/<p class="post-byline">[\s\S]*?<\/p>\s*/g, '');
   content = content.replace(/<\/header>/, `</header>\n${byline(content, page.seo.published, page.seo.modified)}`);
+}
+
+// Short author box at the end of every blog post, linked to the author page.
+const authorBox =
+  '<div class="author-box"><p><strong>About the author:</strong> ' +
+  '<a href="/author/jacob-hilo/">Jacob Hilo</a> writes about hybrid vehicle repair for Tip Top Hybrid. ' +
+  '<a href="/author/jacob-hilo/">Read all posts by Jacob Hilo</a>.</p></div>';
+if (page.template === 'entry-content' && page.slug !== 'get-in-touch-upland-auto-body-car-repair-services') {
+  content = content.includes('</article>')
+    ? content.replace(/<\/article>(?![\s\S]*<\/article>)/, `${authorBox}</article>`)
+    : content + authorBox;
 }
 
 if (page.template === 'blog-archive') {

@@ -129,3 +129,19 @@ h1 .textgradient {
 .post-sources a {
   text-decoration: underline;
 }
+
+/* Author box at the end of blog posts. */
+.author-box {
+  margin-top: 2em;
+  padding: 1em 1.25em;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  color: #374151;
+}
+.author-box p {
+  margin: 0;
+}
+.author-box a {
+  text-decoration: underline;
+}

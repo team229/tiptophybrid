@@ -69,6 +69,7 @@ const COMPONENT_FILES: Record<string, string[]> = {
   'privacy-policy': ['app/src/pages/privacy-policy.astro'],
   terms: ['app/src/pages/terms.astro'],
   'service-areas': ['app/src/pages/service-areas.astro', 'app/src/data/service-areas.ts'],
+  'author-jacob-hilo': ['app/src/pages/author/jacob-hilo.astro'],
 };
 
 function pageSourceFiles(page: PageData | undefined, slug: string): string[] {
@@ -134,6 +135,7 @@ export const GET: APIRoute = () => {
     ['privacy-policy', `${ORIGIN}/privacy-policy/`],
     ['terms', `${ORIGIN}/terms/`],
     ['service-areas', `${ORIGIN}/service-areas/`],
+    ['author-jacob-hilo', `${ORIGIN}/author/jacob-hilo/`],
   ] as const) {
     urls.push({ loc, lastmod: lastmodFor(undefined, slug) });
   }
