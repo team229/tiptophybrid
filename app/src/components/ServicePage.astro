@@ -160,6 +160,7 @@ const schema = {
   <section class="border-y border-slate-100 bg-white">
     <div class="mx-auto max-w-3xl px-5 py-12">
       {service.intro.map((p) => <p class="mb-5 text-[1.06rem] leading-[1.8] text-slate-700 last:mb-0">{p}</p>)}
+      {service.introHtml && <p class="mb-5 text-[1.06rem] leading-[1.8] text-slate-700 last:mb-0" set:html={service.introHtml} />}
     </div>
   </section>
 

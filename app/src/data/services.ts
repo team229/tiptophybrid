@@ -12,6 +12,8 @@ export interface ServicePageData {
   imageHeight: number;
   answer: string;
   intro: string[];
+  /** Optional trusted HTML paragraph rendered after the intro (e.g. contextual link). */
+  introHtml?: string;
   symptomsTitle: string;
   symptoms: { title: string; body: string }[];
   includedTitle: string;
@@ -142,6 +144,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       'A high-voltage fault can look like a dozen other problems: no start, a red triangle, a sudden loss of power, a coolant leak or a battery that will not hold charge. The difference is safety. Orange cables and the pack carry enough energy to injure or kill, and the system stays energised when the car is off.',
       'We diagnose the high-voltage side with the same order every time: codes first, then isolation and cable checks, then the pack and inverter. That sequence finds the failed part without replacing good components.',
     ],
+    introHtml:
+      'Not sure whether the fault is on the high-voltage side or somewhere simpler? Read our guide to <a class="font-semibold text-green-700 underline" href="/hybrid-car-losing-power/">hybrid car losing power</a> for the seven common causes and what to do on the road.',
     symptomsTitle: 'When to stop driving and call',
     symptoms: [
       { title: 'Red triangle or “Check Hybrid System”', body: 'A high-voltage or inverter fault can set this. Do not clear it and keep driving.' },

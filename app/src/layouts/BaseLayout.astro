@@ -51,6 +51,14 @@ const wpRuntime: Array<[RuntimeKind, string]> = [
   ['map', '/wp-content/themes/pro/cornerstone/assets/js/site/cs-google-maps.7.6.6.js'],
 ];
 const { seo: rawSeo, jsonldRaw, bodyClass } = page;
+// New blog posts are added as entry-content fragments with an empty/absent bodyClass.
+// Fall back to the standard single-post classes so their styles always load.
+const resolvedBodyClass =
+  bodyClass && bodyClass.trim()
+    ? bodyClass
+    : page.template === 'entry-content'
+      ? `wp-singular single single-post post-${page.slug} post-${page.slug} category-blog wp-theme-pro x-integrity x-full-width-layout-active elementor-default`
+      : '';
 const fragmentName = page.fragment ? page.fragment.replace('content/', '').replace(/\.html$/, '') : '';
 const fragFeatures = fragmentName
   ? getFragmentFeatures(fragmentName)
@@ -348,7 +356,7 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
   </head>
 
   <body
-    class={isLanding ? `${bodyClass} landing-page` : bodyClass}
+    class={isLanding ? `${resolvedBodyClass} landing-page` : resolvedBodyClass}
     data-rsssl="1"
     data-elementor-device-mode="desktop"
   >
