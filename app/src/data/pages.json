@@ -40363,5 +40363,42 @@
       "FAQs"
     ],
     "image_slug": "07-prius-brake-actuator-problems"
+  },
+  {
+    "slug": "hybrid-car-losing-power",
+    "url": "https://www.tiptophybrid.com/hybrid-car-losing-power/",
+    "path": "/hybrid-car-losing-power/",
+    "template": "entry-content",
+    "seo": {
+      "title": "Hybrid Car Losing Power? 7 Causes & What to Do",
+      "description": "Hybrid losing power or stuck in reduced-power mode? See 7 common causes, what to do on the road, and when to stop driving and have the car tested.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "ogLocale": "en_US",
+      "ogType": "article",
+      "ogTitle": "Hybrid Car Losing Power? 7 Causes & What to Do",
+      "ogDescription": "Hybrid losing power or stuck in reduced-power mode? See 7 common causes, what to do on the road, and when to stop driving and have the car tested.",
+      "ogUrl": "https://www.tiptophybrid.com/hybrid-car-losing-power/",
+      "ogSiteName": "Tip Top Auto Electric",
+      "ogImage": "https://www.tiptophybrid.com/wp-content/uploads/2026/11/hybrid-battery-overheating.webp",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "",
+      "twitterDescription": "",
+      "twitterImage": "https://www.tiptophybrid.com/wp-content/uploads/2026/11/hybrid-battery-overheating.webp",
+      "canonical": "https://www.tiptophybrid.com/hybrid-car-losing-power/",
+      "next": "",
+      "prev": "",
+      "modified": "2026-12-24T09:00:00-08:00",
+      "published": "2026-12-24T09:00:00-08:00",
+      "generator": "",
+      "tileImage": "https://www.tiptophybrid.com/wp-content/uploads/2020/01/cropped-Auto-Electric-Black-1-270x270.png",
+      "links": []
+    },
+    "jsonld": [],
+    "jsonldRaw": [],
+    "images": [],
+    "fragment": "content/hybrid-car-losing-power.html",
+    "headings": [
+      "Hybrid Car Losing Power? 7 Common Causes and What to Do"
+    ]
   }
 ]
