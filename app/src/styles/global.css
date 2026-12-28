@@ -117,3 +117,10 @@ h1 .textgradient {
 .author-box a {
   text-decoration: underline;
 }
+
+/* Fixed site header (#main-header inside #masthead) must paint above transformed
+   .entry-featured images on blog posts and any positioned page content. */
+#masthead,
+body.ehf-header:not(.landing-page) #masthead {
+  z-index: 1000;
+}

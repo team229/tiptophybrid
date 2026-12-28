@@ -40378,5 +40378,99 @@
     "headings": [
       "Hybrid Car Losing Power? 7 Common Causes and What to Do"
     ]
+  },
+  {
+    "slug": "is-it-worth-fixing-an-older-prius",
+    "url": "https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/",
+    "path": "/is-it-worth-fixing-an-older-prius/",
+    "template": "entry-content",
+    "seo": {
+      "title": "Is It Worth Fixing an Older Prius? Repair vs Replace Guide",
+      "description": "Should you repair your older Prius or buy another car? Compare repair costs, vehicle condition, fuel savings and alternatives to decide whether fixing your.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "ogLocale": "en_US",
+      "ogType": "article",
+      "ogTitle": "Is It Worth Fixing an Older Prius? Repair vs Replace Guide",
+      "ogDescription": "Should you repair your older Prius or buy another car? Compare repair costs, vehicle condition, fuel savings and alternatives to decide whether fixing your hybrid makes sense.",
+      "ogUrl": "https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/",
+      "ogSiteName": "Tip Top Auto Electric",
+      "ogImage": "https://www.tiptophybrid.com/wp-content/uploads/2026/12/08-is-it-worth-fixing-an-older-prius.webp",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "",
+      "twitterDescription": "",
+      "twitterImage": "https://www.tiptophybrid.com/wp-content/uploads/2026/12/08-is-it-worth-fixing-an-older-prius.webp",
+      "canonical": "https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/",
+      "next": "",
+      "prev": "",
+      "modified": "2026-12-26T09:00:00-08:00",
+      "published": "2026-12-26T09:00:00-08:00",
+      "generator": "",
+      "tileImage": "https://www.tiptophybrid.com/wp-content/uploads/2020/01/cropped-Auto-Electric-Black-1-270x270.png",
+      "links": []
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/",
+            "url": "https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/",
+            "name": "Is It Worth Fixing an Older Prius? Repair vs Replace Guide",
+            "isPartOf": {
+              "@id": "https://www.tiptophybrid.com/#website"
+            },
+            "datePublished": "2026-12-26T09:00:00-08:00",
+            "dateModified": "2026-12-26T09:00:00-08:00",
+            "breadcrumb": {
+              "@id": "https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/#breadcrumb"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.tiptophybrid.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "blogs",
+                "item": "https://www.tiptophybrid.com/blogs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Is It Worth Fixing an Older Prius? How to Decide"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "jsonldRaw": [
+      "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/\", \"url\": \"https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/\", \"name\": \"Is It Worth Fixing an Older Prius? Repair vs Replace Guide\", \"isPartOf\": {\"@id\": \"https://www.tiptophybrid.com/#website\"}, \"datePublished\": \"2026-12-26T09:00:00-08:00\", \"dateModified\": \"2026-12-26T09:00:00-08:00\", \"breadcrumb\": {\"@id\": \"https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/#breadcrumb\"}, \"inLanguage\": \"en-US\"}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.tiptophybrid.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"blogs\", \"item\": \"https://www.tiptophybrid.com/blogs/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Is It Worth Fixing an Older Prius? How to Decide\"}]}]}"
+    ],
+    "bodyClass": "wp-singular single single-post post-is-it-worth-fixing-an-older-prius post-is-it-worth-fixing-an-older-prius category-blog wp-theme-pro x-integrity x-full-width-layout-active elementor-default",
+    "images": [
+      "https://www.tiptophybrid.com/wp-content/uploads/2026/12/08-is-it-worth-fixing-an-older-prius.webp"
+    ],
+    "fragment": "content/is-it-worth-fixing-an-older-prius.html",
+    "headings": [
+      "Is It Worth Fixing an Older Prius? How to Decide",
+      "Factors to consider",
+      "Why many owners fix their Prius",
+      "Get a full inspection first",
+      "Questions to ask",
+      "Signs it may be time to move on",
+      "Honest advice from Tip Top Hybrid",
+      "FAQs"
+    ],
+    "image_slug": "08-is-it-worth-fixing-an-older-prius"
   }
 ]
