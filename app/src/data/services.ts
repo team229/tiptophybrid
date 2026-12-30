@@ -50,6 +50,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       'The red triangle, P0A80 or a fuel gauge that drops two bars on a mild hill does not automatically mean the pack is dead. On a Prius, one weak module, a clogged cooling intake or a failing fan can trigger the same warnings as a pack at the end of its life. Testing before replacing is how you avoid a four-figure bill you did not need.',
       'We work on Prius Gen 2, Gen 3, Gen 4 and Gen 5, plus Prius c, v and Prime. Every job starts with a scan and a block-voltage log, and every quote explains what we found, what we would do and what it costs before we touch the car.',
     ],
+    introHtml:
+      'Need the work done without a trip to the shop? See our <a class="font-semibold text-green-700 underline" href="/mobile-hybrid-battery-repair/">mobile hybrid battery repair</a> service.',
     symptomsTitle: 'Signs your Prius hybrid battery needs attention',
     symptoms: [
       { title: 'Red triangle or “Check Hybrid System”', body: 'Usually paired with P0A80 or a cooling code. The pack failed a self-test, but the cause can be a module, a connection or airflow.' },
@@ -236,6 +238,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       'These are two different systems with one thing in common: a bad diagnosis gets expensive fast. A brake actuator is a high-pressure assembly, not a standard master cylinder, and replacing one because of a wheel-speed sensor code wastes more than a thousand dollars. An inverter replaced because of a failed water pump does the same.',
       'We test the circuit, the pump and the live data before quoting. If a cheaper repair fixes the fault, we say so.',
     ],
+    introHtml:
+      'Not sure what the part does? Read <a class="font-semibold text-green-700 underline" href="/what-is-a-brake-actuator/">what a brake actuator is</a> and the most common <a class="font-semibold text-green-700 underline" href="/prius-brake-actuator-problems/">Prius brake actuator problems</a>.',
     symptomsTitle: 'Brake actuator and inverter warning signs',
     symptoms: [
       { title: 'ABS, BRAKE and VSC lights together', body: 'The classic brake actuator pattern on a Prius. Codes are usually C1256, C1310 or C1391.' },
