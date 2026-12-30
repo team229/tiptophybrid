@@ -8,7 +8,7 @@ const asset = (path: string) => `${ASSET_BASE}${path}`;
 
 export const SITE = {
   name: 'Tip Top Hybrid',
-  legalName: 'Tip Top Auto Electric',
+  legalName: 'Tip Top Hybrid',
   origin: 'https://www.tiptophybrid.com',
   phone: '909-238-7028',
   phoneRaw: '+19092387028',

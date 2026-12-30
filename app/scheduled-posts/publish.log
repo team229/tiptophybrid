@@ -1,0 +1,33 @@
+=== 2026-12-21T18:19:56+00:00 publishing prius-brake-actuator-problems (dryrun=--dryrun)
+pages.json: added prius-brake-actuator-problems
+Traceback (most recent call last):
+  File "<stdin>", line 22, in <module>
+KeyError: 'title'
+=== 2026-12-21T18:20:10+00:00 publishing prius-brake-actuator-problems (dryrun=--dryrun)
+pages.json: added prius-brake-actuator-problems
+Traceback (most recent call last):
+  File "<stdin>", line 24, in <module>
+KeyError: 'image_slug'
+=== 2026-12-21T18:20:26+00:00 publishing prius-brake-actuator-problems (dryrun=--dryrun)
+pages.json: added prius-brake-actuator-problems
+archive: card inserted
+build: ok
+dryrun: not deploying
+=== 2026-12-22T17:00:00+00:00 publishing prius-brake-actuator-problems (dryrun=no)
+pages.json: added prius-brake-actuator-problems
+archive: card inserted
+build: ok
+deploy: ok
+live check: 200 https://www.tiptophybrid.com/prius-brake-actuator-problems/
+=== 2026-12-26T17:00:02+00:00 publishing is-it-worth-fixing-an-older-prius (dryrun=no)
+pages.json: added is-it-worth-fixing-an-older-prius
+archive: card inserted
+build: ok
+deploy: ok
+live check: 200 https://www.tiptophybrid.com/is-it-worth-fixing-an-older-prius/
+=== 2026-12-28T15:01:59+00:00 publishing is-it-worth-fixing-an-older-prius (dryrun=--dryrun)
+pages.json: already present is-it-worth-fixing-an-older-prius
+archive: card already present
+build: ok
+post check: ok (standard body classes, #masthead header, 1 BlogPosting by Jacob Hilo)
+dryrun: not deploying

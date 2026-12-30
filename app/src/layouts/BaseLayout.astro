@@ -110,6 +110,37 @@ const sharedStylesheets = headParts.stylesheets
   .map((s) => withAssetBase(s.href));
 
 const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
+
+/**
+ * Share image: keep the page's own og:image when it has one, otherwise use the
+ * page's hero photo, otherwise the branded 1200x630 default. twitter:image
+ * falls back to the same URL so no page ships without both.
+ */
+const DEFAULT_OG_IMAGE = 'https://www.tiptophybrid.com/images/og-default.jpg';
+const ogImageUrl = (seo.ogImage || '').trim() || DEFAULT_OG_IMAGE;
+const twitterImageUrl = (seo.twitterImage || '').trim() || ogImageUrl;
+
+/**
+ * Blog posts (brief Part B1): the layout stylesheets must block first paint so
+ * the page does not reflow when they arrive. Same five files as the original
+ * WordPress head, in the brief's order; icon and font CSS stay deferred.
+ */
+const BLOG_BLOCKING_CSS = [
+  'themes/pro/framework/dist/css/site/stacks/integrity-light.css',
+  'wp-content/uploads/elementor/css/post-317.css',
+  'wp-content/uploads/elementor/css/post-460.css',
+  'header-footer-elementor/assets/css/header-footer-elementor.css',
+  'elementor/assets/css/frontend.min.css',
+];
+// The same layout stylesheets also block first paint on the homepage and location
+// pages, whose hero (the benefits row) otherwise reflows when they arrive (brief B2).
+const isLayoutCssPage = isBlogPost || isHeroPage;
+const blogBlockingStylesheets = isLayoutCssPage
+  ? BLOG_BLOCKING_CSS.map((needle) => sharedStylesheets.find((href) => href.includes(needle))).filter(
+      (href): href is string => Boolean(href),
+    )
+  : [];
+const deferredStylesheets = sharedStylesheets.filter((href) => !blogBlockingStylesheets.includes(href));
 ---
 
 <!doctype html>
@@ -130,14 +161,14 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
     {seo.ogDescription && <meta property="og:description" content={seo.ogDescription} />}
     {seo.ogUrl && <meta property="og:url" content={seo.ogUrl} />}
     {seo.ogSiteName && <meta property="og:site_name" content={seo.ogSiteName} />}
-    {seo.ogImage && <meta property="og:image" content={seo.ogImage} />}
+    <meta property="og:image" content={ogImageUrl} />
     {seo.modified && <meta property="article:modified_time" content={seo.modified} />}
     {seo.published && <meta property="article:published_time" content={seo.published} />}
 
     {seo.twitterCard && <meta name="twitter:card" content={seo.twitterCard} />}
     {seo.twitterTitle && <meta name="twitter:title" content={seo.twitterTitle} />}
     {seo.twitterDescription && <meta name="twitter:description" content={seo.twitterDescription} />}
-    {seo.twitterImage && <meta name="twitter:image" content={seo.twitterImage} />}
+    <meta name="twitter:image" content={twitterImageUrl} />
 
     {seo.generator && <meta name="generator" content={seo.generator} />}
     {seo.tileImage && <meta name="msapplication-TileImage" content={seo.tileImage} />}
@@ -151,13 +182,13 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Tip Top Auto Electric » Feed"
+      title="Tip Top Hybrid » Feed"
       href="https://www.tiptophybrid.com/feed/"
     />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Tip Top Auto Electric » Comments Feed"
+      title="Tip Top Hybrid » Comments Feed"
       href="https://www.tiptophybrid.com/comments/feed/"
     />
     <link rel="icon" href="https://www.tiptophybrid.com/wp-content/uploads/2020/01/cropped-Auto-Electric-Black-1-32x32.png" sizes="32x32" />
@@ -234,7 +265,10 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
     <link rel="preload" as="style" href={globalCssUrl} onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href={globalCssUrl} /></noscript>
 
-    {sharedStylesheets.map((href) => (
+    {blogBlockingStylesheets.map((href) => (
+      <link rel="stylesheet" href={href} />
+    ))}
+    {deferredStylesheets.map((href) => (
       <link rel="preload" as="style" href={href} onload="this.onload=null;this.rel='stylesheet'" />
     ))}
 
@@ -378,7 +412,7 @@ const fontLinks = headParts.fontLinks.map((l) => withAssetBase(l));
     <div id="page" class="hfeed site">
       <header id="masthead" itemscope itemtype="https://schema.org/WPHeader">
         <p class="main-title bhf-hidden">
-          <a href="https://www.tiptophybrid.com/" title="Tip Top Auto Electric" rel="home">Tip Top Auto Electric</a>
+          <a href="https://www.tiptophybrid.com/" title="Tip Top Hybrid" rel="home">Tip Top Hybrid</a>
         </p>
         {isLanding ? <LandingHeader /> : <Header current={page.slug} client:load />}
       </header>
