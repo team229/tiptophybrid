@@ -38797,5 +38797,154 @@
       "How do I know how much battery life is left?",
       "Have Your Highlander Hybrid Battery Tested in Upland"
     ]
+  },
+  {
+    "slug": "transaxle-vs-transmission",
+    "url": "https://www.tiptophybrid.com/transaxle-vs-transmission/",
+    "path": "/transaxle-vs-transmission/",
+    "template": "entry-content",
+    "seo": {
+      "title": "Transaxle vs Transmission: Key Differences | Tip Top",
+      "description": "A transmission changes gear ratios. A transaxle does that and also holds the differential. See how they compare and which one your hybrid has.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "ogLocale": "en_US",
+      "ogType": "article",
+      "ogTitle": "Transaxle vs Transmission: Key Differences | Tip Top",
+      "ogDescription": "A transmission changes gear ratios. A transaxle does that and also holds the differential. See how they compare and which one your hybrid has.",
+      "ogUrl": "https://www.tiptophybrid.com/transaxle-vs-transmission/",
+      "ogSiteName": "Tip Top Hybrid",
+      "ogImage": "https://www.tiptophybrid.com/wp-content/uploads/2027/01/transaxle-vs-transmission.webp",
+      "twitterCard": "summary_large_image",
+      "twitterTitle": "Transaxle vs Transmission: Key Differences | Tip Top",
+      "twitterDescription": "A transmission changes gear ratios. A transaxle does that and also holds the differential. See how they compare and which one your hybrid has.",
+      "twitterImage": "https://www.tiptophybrid.com/wp-content/uploads/2027/01/transaxle-vs-transmission.webp",
+      "canonical": "https://www.tiptophybrid.com/transaxle-vs-transmission/",
+      "next": "",
+      "prev": "",
+      "modified": "2027-01-01T09:00:00-08:00",
+      "published": "2027-01-01T09:00:00-08:00",
+      "generator": "",
+      "tileImage": "https://www.tiptophybrid.com/wp-content/uploads/2020/01/cropped-Auto-Electric-Black-1-270x270.png",
+      "links": []
+    },
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://www.tiptophybrid.com/transaxle-vs-transmission/",
+            "url": "https://www.tiptophybrid.com/transaxle-vs-transmission/",
+            "name": "Transaxle vs Transmission: Key Differences | Tip Top",
+            "isPartOf": {
+              "@id": "https://www.tiptophybrid.com/#website"
+            },
+            "datePublished": "2027-01-01T09:00:00-08:00",
+            "dateModified": "2027-01-01T09:00:00-08:00",
+            "breadcrumb": {
+              "@id": "https://www.tiptophybrid.com/transaxle-vs-transmission/#breadcrumb"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.tiptophybrid.com/transaxle-vs-transmission/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.tiptophybrid.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "blogs",
+                "item": "https://www.tiptophybrid.com/blogs/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Transaxle vs Transmission: What Is the Difference?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://www.tiptophybrid.com/transaxle-vs-transmission/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is a transaxle the same as a transmission?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not exactly. A transaxle includes a transmission, but it also has the differential in the same case."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a Toyota Prius have a transmission or a transaxle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Prius has a hybrid transaxle, often called an eCVT. It uses two motor-generators and a planetary gear set instead of a set of stepped gears."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know which one my car has?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the owner's manual or ask a shop to look it up by VIN. As a general guide, front-wheel-drive cars usually have a transaxle, and rear-wheel-drive trucks usually have a separate transmission."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I drive with a bad transaxle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is risky. The car can lose drive without much warning, and driving with low fluid can make the damage worse. Have it checked before you keep using it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a hybrid transaxle be repaired?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sometimes. A leak or an outside part may be repairable. Serious internal damage often means replacing the unit. The right choice depends on the test results and the condition of the car."
+            }
+          }
+        ]
+      }
+    ],
+    "jsonldRaw": [
+      "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebPage\", \"@id\": \"https://www.tiptophybrid.com/transaxle-vs-transmission/\", \"url\": \"https://www.tiptophybrid.com/transaxle-vs-transmission/\", \"name\": \"Transaxle vs Transmission: Key Differences | Tip Top\", \"isPartOf\": {\"@id\": \"https://www.tiptophybrid.com/#website\"}, \"datePublished\": \"2027-01-01T09:00:00-08:00\", \"dateModified\": \"2027-01-01T09:00:00-08:00\", \"breadcrumb\": {\"@id\": \"https://www.tiptophybrid.com/transaxle-vs-transmission/#breadcrumb\"}, \"inLanguage\": \"en-US\"}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://www.tiptophybrid.com/transaxle-vs-transmission/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.tiptophybrid.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"blogs\", \"item\": \"https://www.tiptophybrid.com/blogs/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Transaxle vs Transmission: What Is the Difference?\"}]}]}",
+      "{\n \"@context\": \"https://schema.org\",\n \"@type\": \"FAQPage\",\n \"@id\": \"https://www.tiptophybrid.com/transaxle-vs-transmission/#faq\",\n \"mainEntity\": [\n  {\n   \"@type\": \"Question\",\n   \"name\": \"Is a transaxle the same as a transmission?\",\n   \"acceptedAnswer\": {\n    \"@type\": \"Answer\",\n    \"text\": \"Not exactly. A transaxle includes a transmission, but it also has the differential in the same case.\"\n   }\n  },\n  {\n   \"@type\": \"Question\",\n   \"name\": \"Does a Toyota Prius have a transmission or a transaxle?\",\n   \"acceptedAnswer\": {\n    \"@type\": \"Answer\",\n    \"text\": \"A Prius has a hybrid transaxle, often called an eCVT. It uses two motor-generators and a planetary gear set instead of a set of stepped gears.\"\n   }\n  },\n  {\n   \"@type\": \"Question\",\n   \"name\": \"How do I know which one my car has?\",\n   \"acceptedAnswer\": {\n    \"@type\": \"Answer\",\n    \"text\": \"Check the owner's manual or ask a shop to look it up by VIN. As a general guide, front-wheel-drive cars usually have a transaxle, and rear-wheel-drive trucks usually have a separate transmission.\"\n   }\n  },\n  {\n   \"@type\": \"Question\",\n   \"name\": \"Can I drive with a bad transaxle?\",\n   \"acceptedAnswer\": {\n    \"@type\": \"Answer\",\n    \"text\": \"It is risky. The car can lose drive without much warning, and driving with low fluid can make the damage worse. Have it checked before you keep using it.\"\n   }\n  },\n  {\n   \"@type\": \"Question\",\n   \"name\": \"Can a hybrid transaxle be repaired?\",\n   \"acceptedAnswer\": {\n    \"@type\": \"Answer\",\n    \"text\": \"Sometimes. A leak or an outside part may be repairable. Serious internal damage often means replacing the unit. The right choice depends on the test results and the condition of the car.\"\n   }\n  }\n ]\n}"
+    ],
+    "bodyClass": "wp-singular single single-post post-transaxle-vs-transmission post-transaxle-vs-transmission category-blog wp-theme-pro x-integrity x-full-width-layout-active elementor-default",
+    "images": [
+      "https://www.tiptophybrid.com/wp-content/uploads/2027/01/transaxle-vs-transmission.webp"
+    ],
+    "image_slug": "10-transaxle-vs-transmission",
+    "fragment": "content/transaxle-vs-transmission.html",
+    "headings": [
+      "Transaxle vs Transmission: What Is the Difference?",
+      "Transaxle vs transmission at a glance",
+      "What a transmission does",
+      "What a transaxle does",
+      "Which one does a hybrid have?",
+      "Why the difference matters for repairs",
+      "Signs of a transaxle or transmission problem",
+      "Does the fluid need to be changed?",
+      "Frequently asked questions",
+      "Is a transaxle the same as a transmission?",
+      "Does a Toyota Prius have a transmission or a transaxle?",
+      "How do I know which one my car has?",
+      "Can I drive with a bad transaxle?",
+      "Can a hybrid transaxle be repaired?",
+      "Get your hybrid transaxle checked"
+    ]
   }
 ]

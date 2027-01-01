@@ -375,9 +375,14 @@ const deferredStylesheets = sharedStylesheets.filter((href) => !blogBlockingStyl
     }
 
     <!-- Webfonts are served from the mirrored copy so the page renders without
-         waiting on fonts.googleapis.com. Preload the main Latin Poppins 400 face;
+         waiting on fonts.googleapis.com. Preload the Latin faces used by the
+         header and the mobile hero (Poppins 400/500/700, Fira Sans 400/700);
          all @font-face rules use font-display: swap. -->
     <link rel="preload" href="/wp-content/fonts/g-poppins-2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/wp-content/fonts/g-poppins-5.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/wp-content/fonts/g-poppins-8.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/wp-content/fonts/g-poppinsfira-20.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/wp-content/fonts/g-poppinsfira-27.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="style" href="/wp-content/fonts/roboto.css" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="/wp-content/fonts/robotoslab.css" onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style" href="/wp-content/fonts/poppinsfira.css" onload="this.onload=null;this.rel='stylesheet'" />

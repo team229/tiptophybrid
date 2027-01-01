@@ -405,6 +405,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       'A hybrid transaxle is not a conventional automatic. There are no clutch packs or bands in the usual sense. Two motor-generators and a planetary gear set blend engine and electric power, and the unit shares fluid with the final drive on many models.',
       'That makes diagnosis different. A noise may be a bearing, a fluid level issue or a motor-generator fault. We test before recommending a rebuild, because a transaxle is one of the most expensive parts on the car.',
     ],
+    introHtml:
+      'Not sure how the two units differ? Our guide to <a href="/transaxle-vs-transmission/">transaxle vs transmission</a> explains it.',
     symptomsTitle: 'Signs of a transaxle or drivetrain problem',
     symptoms: [
       { title: 'Whine or hum that changes with speed', body: 'Bearing or gear wear. Note the speed and whether it changes in EV mode.' },
